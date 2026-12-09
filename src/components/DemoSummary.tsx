@@ -8,7 +8,7 @@ export async function DemoSummary({ companyId, clubIds }: { companyId: string; c
     prisma.ofdDailySalesSummary.aggregate({ where: { ...where, date: { gte: "2026-12-01", lte: "2026-12-08" } }, _sum: { netTotalKopeks: true, incomeTotalKopeks: true, returnTotalKopeks: true } }),
     prisma.salesPlan.aggregate({ where: { ...where, month: "2026-12", planType: "total" }, _sum: { targetAmountKopeks: true } }),
     loadRecognizedExpenses({ companyId, allowedClubIds: clubIds, months: ["2026-12"] }),
-    prisma.budget.aggregate({ where: { ...where, month: "2026-12" }, _sum: { limitAmountKopeks: true } }),
+    prisma.budget.aggregate({ where: { ...where, month: "2026-12", category: { not: "salary" } }, _sum: { limitAmountKopeks: true } }),
   ]);
   const net = sales._sum.netTotalKopeks ?? 0;
   const plan = plans._sum.targetAmountKopeks ?? 0;
@@ -17,6 +17,6 @@ export async function DemoSummary({ companyId, clubIds }: { companyId: string; c
     <div><p className="text-xs">Выручка ОФД нетто</p><strong className="text-xl">{formatKopeks(net)}</strong><p className="text-xs">Приход {formatKopeks(sales._sum.incomeTotalKopeks ?? 0)} − фискальные возвраты {formatKopeks(sales._sum.returnTotalKopeks ?? 0)}</p></div>
     <div><p className="text-xs">Прогноз выручки на декабрь</p><strong className="text-xl">{formatKopeks(Math.round(net / 8 * 31))}</strong><p className="text-xs">План {formatKopeks(plan)} · {plan ? (net / 8 * 31 / plan * 100).toLocaleString("ru-RU", { maximumFractionDigits: 1 }) : "—"}% · линейно по 8 дням</p></div>
     <div><p className="text-xs">Признанные расходы</p><strong className="text-xl">{formatKopeks(expenses.totalKopeks)}</strong><p className="text-xs">Счета, расходы и подтверждённые начисления без повторного учёта оплат</p></div>
-    <div><p className="text-xs">Бюджет расходов декабря</p><strong className="text-xl">{formatKopeks(budget._sum.limitAmountKopeks ?? 0)}</strong><p className="text-xs">Признано {budget._sum.limitAmountKopeks ? (expenses.totalKopeks / budget._sum.limitAmountKopeks * 100).toLocaleString("ru-RU", { maximumFractionDigits: 1 }) : "—"}% бюджета; прогноза расходов нет</p></div>
+    <div><p className="text-xs">Бюджет расходов декабря (без ФОТ)</p><strong className="text-xl">{formatKopeks(budget._sum.limitAmountKopeks ?? 0)}</strong><p className="text-xs">Признано {budget._sum.limitAmountKopeks ? (expenses.totalKopeks / budget._sum.limitAmountKopeks * 100).toLocaleString("ru-RU", { maximumFractionDigits: 1 }) : "—"}% бюджета; зарплата — черновые расчёты, в расходы не входит</p></div>
   </section>;
 }

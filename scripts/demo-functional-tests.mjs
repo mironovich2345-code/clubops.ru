@@ -102,7 +102,7 @@ try {
       ok(await a.as(role,()=>payroll.transitionPeriod(undefined,form({periodId:period.id,action}))),action);
       if (['regional_approve','start_accounting_review','accounting_approve'].includes(action)) {
         const total=await db.payrollCalculation.aggregate({where:{payrollPeriodId:period.id},_sum:{netPayableKopeks:true}});
-        assert.equal((await recognized(a)).totalKopeks,891_000_000+total._sum.netPayableKopeks,'accrual disappears between review statuses');
+        assert.equal((await recognized(a)).totalKopeks,232_000_000+total._sum.netPayableKopeks,'accrual disappears between review statuses');
       }
     }
     assert.equal((await db.payrollPeriod.findUnique({where:{id:period.id}})).status,'approved');
@@ -136,7 +136,7 @@ try {
   });
   await check('PAYROLL accrual and cash payments never double recognized expenses', async () => {
     const gross=await db.payrollCalculation.aggregate({where:{payrollPeriodId:period.id},_sum:{netPayableKopeks:true}});
-    assert.equal((await recognized(a)).totalKopeks,891_000_000+gross._sum.netPayableKopeks);
+    assert.equal((await recognized(a)).totalKopeks,232_000_000+gross._sum.netPayableKopeks);
     assert.equal(await computeUsedKopeks(a.clubs[0],'salary','2026-12'),gross._sum.netPayableKopeks);
     const fact=await getBudgetFactReportForScope(a.companyId,[a.clubs[0]],'2026-12');
     assert.equal(fact.find(r=>r.category==='salary').actualKopeks,gross._sum.netPayableKopeks);
@@ -155,11 +155,11 @@ try {
     assert.equal((await db.payrollCalculation.findUnique({where:{id:other.id}})).remainingKopeks,other.remainingKopeks-100_000);
   });
   await check('BUDGET owner plans each branch; manager/accountant and foreign scope denied', async () => {
-    const payload={clubId:a.clubs[0],category:'household',month:'2026-12',limitAmount:'82000',amount:'82000'};
+    const payload={clubId:a.clubs[0],category:'household',month:'2026-12',limitAmount:'50000',amount:'50000'};
     for(const role of ['manager','accountant']) denied(await a.as(role,()=>budgets.createOrUpdateBudget(undefined,form(payload))),role);
     denied(await a.as('owner',()=>budgets.createOrUpdateBudget(undefined,form({...payload,clubId:b.clubs[0]}))),'foreign');
     ok(await a.as('owner',()=>budgets.createOrUpdateBudget(undefined,form(payload))),'owner plan');
-    assert.equal(await computeUsedKopeks(a.clubs[0],'household','2026-12'),4_200_000);
+    assert.equal(await computeUsedKopeks(a.clubs[0],'household','2026-12'),1_000_000);
   });
   let overrunExpenseId, requestId;
   await check('BUDGET overrun creates pending request and is not recognized before approval', async () => {
@@ -174,7 +174,7 @@ try {
     await a.as('owner',()=>budgets.approveBudgetRequest(form({requestId})));
     assert.equal((await recognized(a)).totalKopeks,before+6_000_000);
     const fact=await getBudgetFactReportForScope(a.companyId,[a.clubs[0]],'2026-12');
-    const row=fact.find(r=>r.category==='household');assert.equal(row.actualKopeks,10_200_000);assert.equal(row.status,'over_budget');
+    const row=fact.find(r=>r.category==='household');assert.equal(row.actualKopeks,7_000_000);assert.equal(row.status,'over_budget');
     const period=analytics.resolveMonthPeriod('2026-12',new Date(2026,11,8));
     const report=analytics.buildAnalyticsReport(await analytics.loadAnalyticsData(a.companyId,a.clubs,period),period,'day');
     assert.equal(report.summary.expensesKopeks,(await recognized(a)).totalKopeks,'analytics diverges from budget/finance');
@@ -201,7 +201,7 @@ try {
   let refundId, refundAmount;
   // REFUND workflow checks removed: the refunds section is hidden in the restaurant demo (see docs/demo/restaurant-showcase.md).
   await check('ISOLATION independent visitor B keeps original figures after every A mutation',async()=>{
-    assert.equal((await recognized(b)).totalKopeks,891_000_000);assert.equal(await db.payrollPayment.count({where:{companyId:b.companyId}}),0);assert.equal(await db.payrollAdvance.count({where:{companyId:b.companyId}}),0);
+    assert.equal((await recognized(b)).totalKopeks,232_000_000);assert.equal(await db.payrollPayment.count({where:{companyId:b.companyId}}),0);assert.equal(await db.payrollAdvance.count({where:{companyId:b.companyId}}),0);
   });
   await check('OUTBOUND zero real external calls across all workflows',async()=>assert.deepEqual(outbound,[]));
   await check('ISOLATION simultaneous visitors update only their own branch budgets',async()=>{
@@ -215,7 +215,7 @@ try {
     assert.equal(await a.as('manager',getCurrentAccessContext),null);
     for(const model of ['payrollPayment','payrollAdvance','payrollAdvancePayment','expense','refund','refundDocument','budget','auditLog']) assert.equal(await db[model].count({where:{companyId:a.companyId}}),0,`orphan ${model}`);
     assert.equal(await db.company.count({where:{id:b.companyId}}),1);
-    const fresh=await tenant();assert.equal((await recognized(fresh)).totalKopeks,891_000_000);assert.equal(await db.clubEmployee.count({where:{companyId:fresh.companyId}}),48);
+    const fresh=await tenant();assert.equal((await recognized(fresh)).totalKopeks,232_000_000);assert.equal(await db.clubEmployee.count({where:{companyId:fresh.companyId}}),48);
   });
   assert.deepEqual(outbound,[]);
   mkdirSync('artifacts/demo-functional',{recursive:true});

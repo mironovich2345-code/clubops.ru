@@ -15,34 +15,31 @@ export const DEMO_MONTH_DAYS = 31;
 export const DEMO_BRANCHES = [
   { name: "Центральный", net: 235_000_000, plan: 840_000_000, returns: 1_500_000, cashShare: 0.16, mix: [52, 33], cash: 30_000_000, employees: 20,
     staff: { manager: 1, administrator: 2, night_manager: 1, waiter: 7, bartender: 3, cook: 4, kitchen_staff: 2 },
-    budgets: { consumables: 270_000_000, rent: 130_000_000, household: 16_000_000, utilities: 26_000_000, salary: 230_000_000, advertising: 8_000_000, maintenance: 12_000_000 },
-    cashExpenses: [["consumables", 8_500_000], ["household", 2_400_000], ["consumables", 6_200_000], ["household", 1_800_000], ["consumables", 4_700_000]],
+    budgets: { consumables: 290_000_000, rent: 130_000_000, household: 16_000_000, utilities: 26_000_000, salary: 230_000_000, advertising: 8_000_000, maintenance: 12_000_000 },
+    cashExpenses: [["consumables", 1_800_000], ["household", 600_000], ["consumables", 1_200_000], ["household", 400_000], ["consumables", 900_000]],
     invoices: [
-      { title: "Мясо и рыба", category: "consumables", amount: 110_000_000, paid: 110_000_000, due: 5 },
-      { title: "Овощи, зелень, молочная продукция", category: "consumables", amount: 52_000_000, paid: 26_000_000, due: 12 },
-      { title: "Напитки и бар", category: "consumables", amount: 68_000_000, paid: 0, due: 14 },
-      { title: "Аренда помещения, декабрь", category: "rent", amount: 130_000_000, paid: 130_000_000, due: 5 },
-    ], utilitiesPlan: 26_000_000 },
+      { title: "Мясо и рыба", category: "consumables", amount: 42_000_000, paid: 42_000_000, due: 5 },
+      { title: "Овощи, зелень, молочная продукция", category: "consumables", amount: 21_000_000, paid: 10_500_000, due: 12 },
+      { title: "Напитки и бар", category: "consumables", amount: 19_000_000, paid: 0, due: 14 },
+    ], rentPlan: 130_000_000, utilitiesPlan: 26_000_000 },
   { name: "Северный", net: 150_000_000, plan: 570_000_000, returns: 1_000_000, cashShare: 0.2, mix: [58, 27], cash: 22_000_000, employees: 16,
     staff: { manager: 1, administrator: 1, night_manager: 1, waiter: 5, bartender: 2, cook: 4, kitchen_staff: 2 },
     budgets: { consumables: 175_000_000, rent: 90_000_000, household: 11_000_000, utilities: 18_000_000, salary: 160_000_000, advertising: 5_000_000, maintenance: 8_000_000 },
-    cashExpenses: [["consumables", 5_800_000], ["household", 1_700_000], ["consumables", 4_100_000], ["household", 1_200_000], ["consumables", 3_000_000]],
+    cashExpenses: [["consumables", 1_300_000], ["household", 400_000], ["consumables", 900_000], ["household", 300_000], ["consumables", 600_000]],
     invoices: [
-      { title: "Мясо и рыба", category: "consumables", amount: 78_000_000, paid: 78_000_000, due: 5 },
-      { title: "Овощи, зелень, молочная продукция", category: "consumables", amount: 34_000_000, paid: 0, due: 11 },
-      { title: "Напитки и бар", category: "consumables", amount: 43_000_000, paid: 0, due: 15 },
-      { title: "Аренда помещения, декабрь", category: "rent", amount: 90_000_000, paid: 90_000_000, due: 5 },
-    ], utilitiesPlan: 18_000_000 },
+      { title: "Мясо и рыба", category: "consumables", amount: 28_500_000, paid: 28_500_000, due: 5 },
+      { title: "Овощи, зелень, молочная продукция", category: "consumables", amount: 14_000_000, paid: 0, due: 11 },
+      { title: "Напитки и бар", category: "consumables", amount: 12_000_000, paid: 0, due: 15 },
+    ], rentPlan: 90_000_000, utilitiesPlan: 18_000_000 },
   { name: "Южный", net: 92_000_000, plan: 450_000_000, returns: 800_000, cashShare: 0.24, mix: [60, 22], cash: 20_000_000, employees: 12,
     staff: { manager: 1, administrator: 1, night_manager: 0, waiter: 4, bartender: 2, cook: 3, kitchen_staff: 1 },
     budgets: { consumables: 135_000_000, rent: 78_000_000, household: 9_000_000, utilities: 14_000_000, salary: 120_000_000, advertising: 4_000_000, maintenance: 6_000_000 },
-    cashExpenses: [["consumables", 6_400_000], ["household", 2_100_000], ["consumables", 3_800_000], ["household", 1_600_000], ["consumables", 2_700_000]],
+    cashExpenses: [["consumables", 1_400_000], ["household", 400_000], ["consumables", 900_000], ["household", 300_000], ["consumables", 600_000]],
     invoices: [
-      { title: "Мясо и рыба", category: "consumables", amount: 72_000_000, paid: 72_000_000, due: 5 },
-      { title: "Овощи, зелень, молочная продукция", category: "consumables", amount: 41_000_000, paid: 20_500_000, due: 13 },
-      { title: "Напитки и бар", category: "consumables", amount: 39_000_000, paid: 0, due: 13 },
-      { title: "Аренда помещения, декабрь", category: "rent", amount: 78_000_000, paid: 78_000_000, due: 5 },
-    ], utilitiesPlan: 14_000_000 },
+      { title: "Мясо и рыба", category: "consumables", amount: 20_500_000, paid: 20_500_000, due: 5 },
+      { title: "Овощи, зелень, молочная продукция", category: "consumables", amount: 11_000_000, paid: 5_500_000, due: 13 },
+      { title: "Закупка алкоголя к новогоднему сезону", category: "consumables", amount: 52_000_000, paid: 0, due: 13 },
+    ], rentPlan: 78_000_000, utilitiesPlan: 14_000_000 },
 ] as const;
 export type DemoStaffPosition = "manager" | "administrator" | "night_manager" | "waiter" | "bartender" | "cook" | "kitchen_staff";
 // Месячный оклад (копейки) и норма смен.
@@ -165,7 +162,7 @@ export async function seedDemoTenant(tx: Prisma.TransactionClient) {
     }
     for (const [n, fixture] of branch.invoices.entries()) {
       const status = derivedInvoiceStatus(fixture.paid, fixture.amount, "approved_by_regional", "approved_by_regional");
-      const invoice = await tx.invoice.create({ data: { ...common, createdByUserId: creator, counterpartyName: fixture.category === "rent" ? `ООО «Недвижимость-Сфера ${index + 1}» (вымышленное)` : `Поставщик ${n + 1} (вымышленный)`,
+      const invoice = await tx.invoice.create({ data: { ...common, createdByUserId: creator, counterpartyName: `Поставщик ${n + 1} (вымышленный)`,
         amountKopeks: fixture.amount, expenseCategory: fixture.category, expensePeriod: "2026-12", subject: `${fixture.title} (демо)`, invoiceNumber: `DEMO-${index + 1}-${n + 1}`,
         invoiceDate: at(1), dueDate: at(fixture.due), paidAt: status === "paid" ? at(fixture.due) : null, status, prePaymentStatus: "approved_by_regional", confidence: "high", aiDataReviewedAt: at(1), aiDataReviewedById: users.regional_director } });
       await tx.invoice.update({ where: { id: invoice.id }, data: { approvedDataFingerprint: invoiceFinancialFingerprint(invoiceFinancialSnapshot(invoice)) } });
@@ -188,6 +185,7 @@ export async function seedDemoTenant(tx: Prisma.TransactionClient) {
         baseSalaryKopeks: params.baseKopeks, shifts: DEMO_SHIFTS_DONE, automaticAmountKopeks: calc.amountKopeks, ...totals, status: "draft", detailsJson: JSON.stringify({ breakdown: calc.breakdown, flags: calc.flags, warnings: calc.warnings, inputJson: JSON.stringify({ actualShifts: DEMO_SHIFTS_DONE }) }), calculatedAt: at(8) } });
     }
     // Возвраты (заявления по абонементам) в ресторанном демо скрыты и не заполняются.
+    await tx.mandatoryPaymentPlan.create({ data: { ...common, category: "rent", title: "Аренда помещения, декабрь (демо)", amountKopeks: branch.rentPlan, dueDate: at(25), recurrence: "once", createdByUserId: users.owner } });
     await tx.mandatoryPaymentPlan.create({ data: { ...common, category: "utilities", title: "Коммунальные услуги (демо)", amountKopeks: branch.utilitiesPlan, dueDate: at(27), recurrence: "once", createdByUserId: users.owner } });
   }
   return { companyId, users, clubs };
