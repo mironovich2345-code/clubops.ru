@@ -36,7 +36,7 @@ export default async function DemoPage() {
             </select>
           </label>
           <label className="grid gap-2 text-sm font-semibold text-[var(--text-primary)]">
-            Ресторан управляющего рестораном
+            Ресторан для роли управляющего
             <select name="club" defaultValue={String(selectedClub)} className={controlClass}>
               <option value="0">Центральный</option>
               <option value="1">Северный</option>
