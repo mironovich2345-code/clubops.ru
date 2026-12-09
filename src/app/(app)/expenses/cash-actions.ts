@@ -20,7 +20,7 @@ async function clubContext() {
   if (!ctx) return { error: "Нет доступа." as const };
   const companyId = ctx.selectedCompanyId;
   const clubId = ctx.selectedClubId ?? (ctx.allowedClubIds.length === 1 ? ctx.allowedClubIds[0] : null);
-  if (!companyId || !clubId || !ctx.allowedClubIds.includes(clubId)) return { error: "Выберите клуб." as const };
+  if (!companyId || !clubId || !ctx.allowedClubIds.includes(clubId)) return { error: "Выберите ресторан." as const };
   const ip = await resolveActiveIpForClub(clubId);
   if (!ip.ok) return { error: ip.error };
   return { ctx, companyId, clubId, legalEntityId: ip.legalEntityId };
@@ -48,7 +48,7 @@ async function validateClubIp(clubId: string, legalEntityId: string): Promise<{ 
   if (!(le.type === "ip" || le.type === "ИП")) return { ok: false, error: "В этом поле можно выбрать только ИП (ООО недопустимо)." };
   if (!le.isActive) return { ok: false, error: "ИП неактивно." };
   const link = await prisma.clubLegalEntity.findFirst({ where: { clubId, legalEntityId, isActive: true }, select: { id: true } });
-  if (!link) return { ok: false, error: "ИП не связано с этим клубом." };
+  if (!link) return { ok: false, error: "ИП не связано с этим рестораном." };
   return { ok: true };
 }
 
@@ -63,11 +63,11 @@ export async function setOpeningBalanceAction(_p: State | undefined, formData: F
   if (!ctx) return { ok: false, error: "Нет доступа." };
   const companyId = ctx.selectedCompanyId;
   const clubId = ctx.selectedClubId ?? (ctx.allowedClubIds.length === 1 ? ctx.allowedClubIds[0] : null);
-  if (!companyId || !clubId || !ctx.allowedClubIds.includes(clubId)) return { ok: false, error: "Выберите клуб." };
+  if (!companyId || !clubId || !ctx.allowedClubIds.includes(clubId)) return { ok: false, error: "Выберите ресторан." };
 
   // Strict role gate: regional director of THIS club (club- or company-level).
   const isRegional = await userHasClubRole(ctx.user.id, clubId, ["regional_director"]);
-  if (!isRegional) return { ok: false, error: "Задать начальный остаток может только региональный директор с доступом к клубу." };
+  if (!isRegional) return { ok: false, error: "Задать начальный остаток может только региональный директор с доступом к ресторану." };
 
   // ИП: use the submitted id (re-validated) or auto-resolve the single active ИП.
   let legalEntityId = String(formData.get("legalEntityId") ?? "").trim();
@@ -131,9 +131,9 @@ export async function confirmOtherIncomeAction(formData: FormData): Promise<void
 
 /**
  * Create a two-way transfer.
- *   direction=to_regional  «Клуб → Директор» — creatable by a manager OR a
+ *   direction=to_regional  «Ресторан → Директор» — creatable by a manager OR a
  *     regional director of the club; recipient is a chosen regional director.
- *   direction=to_club      «Директор → Клуб» — creatable ONLY by a regional
+ *   direction=to_club      «Директор → Ресторан» — creatable ONLY by a regional
  *     director of the club; recipient is the club (may go negative for RD).
  * Company/Club/ИП and every wallet id come from the server context — never trust
  * clubId/regionalDirectorId/walletId from the client.
@@ -159,12 +159,12 @@ export async function createTransferAction(_p: State | undefined, formData: Form
     const recipientId = String(formData.get("regionalUserId") ?? "").trim();
     if (!recipientId) return { ok: false, error: "Выберите директора." };
     // The recipient must be a regional director actually tied to THIS club.
-    if (!(await userHasClubRole(recipientId, c.clubId, ["regional_director"]))) return { ok: false, error: "Региональный директор не связан с клубом." };
+    if (!(await userHasClubRole(recipientId, c.clubId, ["regional_director"]))) return { ok: false, error: "Региональный директор не связан с рестораном." };
     const toWalletId = await ensureRegionalCashWallet(c.companyId, c.clubId, c.legalEntityId, recipientId);
     const res = await createInternalTransfer({ companyId: c.companyId, clubId: c.clubId, legalEntityId: c.legalEntityId, direction, fromWalletId: clubWalletId, toWalletId, amountKopeks: amount, actorUserId: c.ctx.user.id, recipientUserId: recipientId, comment });
     if (!res.ok) return { ok: false, error: res.error };
   } else if (direction === "to_club") {
-    if (!isRegional) return { ok: false, error: "Создать перевод «Директор → Клуб» может только региональный директор." };
+    if (!isRegional) return { ok: false, error: "Создать перевод «Директор → Ресторан» может только региональный директор." };
     const fromWalletId = await ensureRegionalCashWallet(c.companyId, c.clubId, c.legalEntityId, c.ctx.user.id);
     const res = await createInternalTransfer({ companyId: c.companyId, clubId: c.clubId, legalEntityId: c.legalEntityId, direction, fromWalletId, toWalletId: clubWalletId, amountKopeks: amount, actorUserId: c.ctx.user.id, recipientUserId: null, comment });
     if (!res.ok) return { ok: false, error: res.error };
@@ -177,8 +177,8 @@ export async function createTransferAction(_p: State | undefined, formData: Form
 
 /**
  * Confirm receipt of a transfer. Only the actual recipient may confirm:
- *   «Клуб → Директор» (to regional_cash) → only the target regional director;
- *   «Директор → Клуб» (to club_cash)     → only a manager of the club.
+ *   «Ресторан → Директор» (to regional_cash) → only the target regional director;
+ *   «Директор → Ресторан» (to club_cash)     → only a manager of the club.
  * accountant / chief_accountant / owner / general_director / system_admin may
  * never stand in for the recipient. Re-validated server-side per request.
  */
@@ -192,20 +192,20 @@ export async function confirmTransferAction(_p: State | undefined, formData: For
   });
   if (!m || m.type !== MOVEMENT.TRANSFER) return { ok: false, error: "Перевод не найден." };
   if (m.companyId !== c.companyId) return { ok: false, error: "Перевод относится к другой компании." };
-  if (m.clubId !== c.clubId) return { ok: false, error: "Перевод относится к другому клубу." };
+  if (m.clubId !== c.clubId) return { ok: false, error: "Перевод относится к другому ресторану." };
 
   if (m.toWallet?.type === WALLET_REGIONAL) {
-    // Клуб → Директор: only the addressed regional director.
+    // Ресторан → Директор: only the addressed regional director.
     if (m.toWallet.holderUserId !== c.ctx.user.id || !(await userHasClubRole(c.ctx.user.id, c.clubId, ["regional_director"]))) {
       return { ok: false, error: "Подтвердить получение может только адресат перевода." };
     }
   } else if (m.toWallet?.type === WALLET_CLUB) {
-    // Директор → Клуб: only a DIRECT manager of THIS club may confirm receipt. A
+    // Директор → Ресторан: only a DIRECT manager of THIS club may confirm receipt. A
     // regional director — even the one who created the transfer, and even though
     // ROLE_IMPLICATIONS makes regional imply manager — is NOT a direct manager and
     // cannot self-confirm. userHasDirectClubRole ignores role implications.
     if (!(await userHasDirectClubRole(c.ctx.user.id, c.clubId, "manager"))) {
-      return { ok: false, error: "Получение денег может подтвердить только управляющий соответствующего клуба." };
+      return { ok: false, error: "Получение денег может подтвердить только управляющий соответствующего ресторана." };
     }
   } else {
     return { ok: false, error: "Неверное направление." };

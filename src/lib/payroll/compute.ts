@@ -25,14 +25,14 @@ export type PeriodInput = {
   planCompletionBp?: number;
   // --- role-categories engine v2 inputs (STAGE 3–8) ---
   normShifts?: number; // производственная норма (контроль, для админа/управляющего)
-  clubPlanCompletionBp?: number; // выполнение ОБЩЕГО плана клуба (менеджеры/ночные)
-  clubPtCompletionBp?: number; // выполнение общего плана ПТ клуба (старший ТЗ)
+  clubPlanCompletionBp?: number; // выполнение ОБЩЕГО плана ресторана (менеджеры/ночные)
+  clubPtCompletionBp?: number; // выполнение общего плана ПТ ресторана (старший ТЗ)
   personalSalesKopeks?: number; // личная выручка (до возвратов)
   returnsKopeks?: number; // возвраты по его продажам
-  newSalesKopeks?: number; // тренер ТЗ: продажи новым клиентам
+  newSalesKopeks?: number; // тренер ТЗ: продажи новым гостям
   renewalSalesKopeks?: number; // тренер ТЗ: продления
   trainerCreditKopeks?: number; // кредит тренера — ИНФОРМАТИВНО
-  clubGroupSalesKopeks?: number; // старший ГП: вся выручка ГП клуба (после возвратов)
+  clubGroupSalesKopeks?: number; // старший ГП: вся выручка ГП ресторана (после возвратов)
 };
 
 const zeroPart = { planKopeks: 0, factKopeks: 0 };

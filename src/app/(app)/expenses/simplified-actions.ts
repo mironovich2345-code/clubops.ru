@@ -40,7 +40,7 @@ const E = {
   COMMENT: "Комментарий обязателен.",
   SHOPPING: "Список покупок/оплат обязателен.",
   NO_DOC: "Прикрепите хотя бы один документ.",
-  NO_REGIONAL: "Для клуба не назначен региональный директор. Обратитесь к администратору.",
+  NO_REGIONAL: "Для ресторана не назначен региональный директор. Обратитесь к администратору.",
   BAD_STATUS: "Неверный статус для этого действия.",
   VERIFIED: "Расход уже проверен.",
   CANCELLED: "Расход уже отменён.",
@@ -107,7 +107,7 @@ export async function createSimplifiedExpenseDraft(_prev: CreateState | undefine
   if (!ctx || !canCreateOperational(ctx.effectiveRoles)) return { ok: false, error: E.ACCESS };
   const companyId = ctx.selectedCompanyId;
   const clubId = ctx.selectedClubId ?? (ctx.allowedClubIds.length === 1 ? ctx.allowedClubIds[0] : null);
-  if (!companyId || !clubId || !ctx.allowedClubIds.includes(clubId)) return { ok: false, error: "Выберите клуб." };
+  if (!companyId || !clubId || !ctx.allowedClubIds.includes(clubId)) return { ok: false, error: "Выберите ресторан." };
 
   const fields = await parseFields(formData, companyId);
   if ("error" in fields) return { ok: false, error: fields.error };

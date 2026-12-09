@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { PageHeader } from "@/components/PageHeader";
+import { DemoPayrollNotice } from "@/app/(app)/payroll/_components/DemoPayrollNotice";
 import { PayrollNav } from "../_components/PayrollNav";
 import { NoCompanyState } from "@/components/NoCompanyState";
 import { requirePageAccess, getCurrentAccessContext, getUserClubs } from "@/lib/access";
@@ -16,7 +17,7 @@ export default async function PayrollSummaryPage() {
   const user = await requirePageAccess("payroll");
   const ctx = await getCurrentAccessContext();
   if (!ctx || !ctx.selectedCompanyId) {
-    return <NoCompanyState title="Сводка по ФОТ" description="Общий фонд оплаты труда по филиалам" />;
+    return <NoCompanyState title="Сводка по ФОТ" description="Общий фонд оплаты труда по ресторанам" />;
   }
   // Company-wide ФОТ summary is not a club-manager screen — send them to their one screen.
   if (payrollNavMode(ctx.effectiveRoles) === "manager") redirect("/payroll");
@@ -56,7 +57,8 @@ export default async function PayrollSummaryPage() {
 
   return (
     <div className="mx-auto max-w-[1100px]">
-      <PageHeader title="Зарплата (ФОТ)" description="Сводка ФОТ по филиалам за всё время (начислено / выплачено / остаток) и открытые взаимные долги." />
+      <PageHeader title="Зарплата (ФОТ)" description="Сводка ФОТ по ресторанам за всё время (начислено / выплачено / остаток) и открытые взаимные долги." />
+      <DemoPayrollNotice />
       <PayrollNav mode="full" />
 
       <div className={`mb-6 grid grid-cols-2 gap-4 p-5 sm:grid-cols-3 ${CARD}`}>
@@ -80,7 +82,7 @@ export default async function PayrollSummaryPage() {
             <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800">
               <thead className="bg-slate-50 dark:bg-slate-800/50">
                 <tr>
-                  <Th>Филиал</Th>
+                  <Th>Ресторан</Th>
                   <Th className="text-right">Позиций</Th>
                   <Th className="text-right">Начислено</Th>
                   <Th className="text-right">Выплачено</Th>

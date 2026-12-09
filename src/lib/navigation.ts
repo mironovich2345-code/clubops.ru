@@ -50,7 +50,7 @@ export const NAV_SECTIONS: ReadonlyArray<NavSection> = [
   { type: "item", page: "dashboard" },
   { type: "item", page: "analytics" },
   { type: "item", page: "ofd_sales" },
-  { type: "group", id: "finance", label: "Финансы", pages: ["expenses", "collections", "invoices", "refunds"] },
+  { type: "group", id: "finance", label: "Финансы", pages: ["expenses", "collections", "invoices"] },
   // "mandatory_payments" and "balances" routes stay accessible (ROLE_PAGE_ACCESS)
   // but are no longer separate menu items — mandatory payments live inside the
   // payment calendar and balances are surfaced in dashboard cards.
@@ -70,7 +70,7 @@ export const ROLE_LABELS: Record<string, string> = {
   owner: "Собственник",
   general_director: "Ген.директор",
   regional_director: "Региональный директор",
-  manager: "Управляющий",
+  manager: "Управляющий рестораном",
   chief_accountant: "Главный бухгалтер",
   accountant: "Бухгалтер",
   marketer: "Маркетолог",

@@ -168,7 +168,7 @@ export function validateSchemeParams(schemeType: string, raw: unknown): Validate
       const t = tiers(p.tiers);
       if (salaryFor15Kopeks == null) return err("Укажите оклад за 15 смен.");
       if (!(shiftNorm > 0)) return err("Норматив смен должен быть больше нуля.");
-      if (!t) return err("Укажите уровни процента (tiers) по выполнению плана клуба.");
+      if (!t) return err("Укажите уровни процента (tiers) по выполнению плана ресторана.");
       return { ok: true, scheme: { type: "role_sales_manager", params: { salaryFor15Kopeks, shiftNorm, tiers: t } } };
     }
     case "role_night_manager": {
@@ -180,12 +180,12 @@ export function validateSchemeParams(schemeType: string, raw: unknown): Validate
     }
     case "role_gym_trainer": {
       const newRateBp = bp(p.newRateBp), renewalRateBp = bp(p.renewalRateBp);
-      if (newRateBp == null || renewalRateBp == null) return err("Укажите проценты по новым клиентам и продлениям.");
+      if (newRateBp == null || renewalRateBp == null) return err("Укажите проценты по новым гостям и продлениям.");
       return { ok: true, scheme: { type: "role_gym_trainer", params: { newRateBp, renewalRateBp } } };
     }
     case "role_gym_head_trainer": {
       const newTiers = tiers(p.newTiers), renewalTiers = tiers(p.renewalTiers);
-      if (!newTiers || !renewalTiers) return err("Укажите уровни процентов (новые/продления) по выполнению плана дополнительных услуг.");
+      if (!newTiers || !renewalTiers) return err("Укажите уровни процентов (новые/продления) по выполнению плана бара.");
       return { ok: true, scheme: { type: "role_gym_head_trainer", params: { newTiers, renewalTiers } } };
     }
     case "role_group_trainer": {

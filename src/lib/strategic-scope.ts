@@ -27,7 +27,7 @@ export type StrategicAccessScope = {
   mode: StrategicScopeMode;
   selectedCompanyId: string | null; // null = Все компании
   selectedCity: string | null; // null = Все города
-  selectedClubId: string | null; // null = Все клубы
+  selectedClubId: string | null; // null = Все рестораны
 };
 
 export type StrategicScopeParams = {

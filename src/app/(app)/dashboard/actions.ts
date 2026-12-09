@@ -53,10 +53,10 @@ export async function saveSalesPlan(
   if (!month) return { ok: false, error: "Укажите месяц в формате ГГГГ-ММ" };
 
   const clubId = String(formData.get("clubId") ?? "").trim();
-  if (!clubId) return { ok: false, error: "Выберите клуб" };
-  if (!ctx.allowedClubIds.includes(clubId)) return { ok: false, error: "Нет доступа к выбранному клубу" };
+  if (!clubId) return { ok: false, error: "Выберите ресторан" };
+  if (!ctx.allowedClubIds.includes(clubId)) return { ok: false, error: "Нет доступа к выбранному ресторану" };
   const club = await prisma.club.findUnique({ where: { id: clubId }, select: { companyId: true } });
-  if (!club || club.companyId !== companyId) return { ok: false, error: "Клуб не найден" };
+  if (!club || club.companyId !== companyId) return { ok: false, error: "Ресторан не найден" };
 
   let saved = 0;
   for (const t of PLAN_TYPES) {

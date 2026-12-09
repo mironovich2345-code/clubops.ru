@@ -45,7 +45,7 @@ export const EXPENSE_TYPE_LABELS: Record<string, string> = {
 // Category keys used by the receipts/transfers flow, with Russian labels.
 export const EXPENSE_CATEGORY_OPTIONS: ReadonlyArray<{ key: string; label: string }> = [
   { key: "advertising", label: "Реклама" },
-  { key: "household", label: "Хозрасходы" },
+  { key: "household", label: "Хозяйственные нужды" },
   { key: "builders", label: "Строители" },
   { key: "rent", label: "Аренда" },
   { key: "maintenance", label: "Ремонт и обслуживание" },
@@ -56,7 +56,8 @@ export const EXPENSE_CATEGORY_OPTIONS: ReadonlyArray<{ key: string; label: strin
   { key: "recruitment", label: "Подбор персонала" },
   { key: "it_services", label: "IT и сервисы" },
   { key: "office_supplies", label: "Канцтовары" },
-  { key: "consumables", label: "Расходные материалы" },
+  { key: "consumables", label: "Продукты и сырьё" },
+  { key: "utilities", label: "Коммунальные услуги" },
   { key: "refunds", label: "Возвраты" },
   { key: "other", label: "Прочее" },
 ];

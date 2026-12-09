@@ -144,9 +144,9 @@ export function frozenFieldTouched(patch: Record<string, unknown>): string | nul
 
 // --- presentational param formatting / diff (client-safe) --------------------
 const PARAM_LABELS: Record<string, string> = {
-  abBaseKopeks: "Оклад (основные услуги)",
-  ptBaseKopeks: "Оклад (дополнительные услуги)",
-  subscriptionsBaseKopeks: "Оклад (основные услуги)",
+  abBaseKopeks: "Оклад (кухня)",
+  ptBaseKopeks: "Оклад (бар)",
+  subscriptionsBaseKopeks: "Оклад (кухня)",
   baseKopeks: "Оклад",
   salaryFor15Kopeks: "Оклад за 15 смен",
   shiftRateKopeks: "Ставка за смену",
@@ -161,12 +161,12 @@ const PARAM_LABELS: Record<string, string> = {
   percentBp: "Процент от прибыли",
   belowPlanRateBp: "Процент ниже плана",
   atPlanRateBp: "Процент при выполнении плана",
-  subsPercentBp: "Процент (основные услуги)",
-  ptPercentBp: "Процент (дополнительные услуги)",
+  subsPercentBp: "Процент (кухня)",
+  ptPercentBp: "Процент (бар)",
   newRateBp: "Процент (новые)",
   renewalRateBp: "Процент (продления)",
   personalRateBp: "Личный процент",
-  clubShareBp: "Процент с выручки клуба",
+  clubShareBp: "Процент с выручки ресторана",
   lowRateBp: "Процент (≤ порога)",
   highRateBp: "Процент (> порога)",
   planThresholdBp: "Порог выполнения плана",

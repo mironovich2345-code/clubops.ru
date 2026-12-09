@@ -80,7 +80,7 @@ export async function buildSalesExport(companyId: string, clubIds: string[], sta
   const nameOf = (id: string | null) => (id ? verifiers.find((v) => v.id === id)?.name ?? "" : "");
 
   const headers = [
-    "Дата отчёта", "Клуб", "Статус", "Менеджер смены",
+    "Дата отчёта", "Ресторан", "Статус", "Менеджер смены",
     "Общая выручка", "Выручка ООО", "Наличные ООО", "Безнал ООО", "Карты ООО", "СБП ООО", "Ссылка ООО",
     "Выручка ИП", "Наличные ИП", "Безнал ИП", "Карты ИП", "СБП ИП",
     "Инкассация ООО", "Остаток наличности ООО",
@@ -114,7 +114,7 @@ export async function buildExpensesExport(companyId: string, clubIds: string[], 
     orderBy: { expenseDate: "desc" },
     include: { club: { select: { name: true } }, createdBy: { select: { name: true } }, legalEntity: { select: { name: true } } },
   });
-  const headers = ["Дата", "Клуб", "Статус", "Статья", "Тип", "Способ оплаты", "Юрлицо", "Контрагент / магазин / получатель", "Сумма", "Комментарий", "Кто создал"];
+  const headers = ["Дата", "Ресторан", "Статус", "Статья", "Тип", "Способ оплаты", "Юрлицо", "Контрагент / магазин / получатель", "Сумма", "Комментарий", "Кто создал"];
   const rows: CsvCell[][] = expenses.map((e) => [
     csvDate(e.expenseDate), e.club.name, EXPENSE_STATUS_LABELS[e.status] ?? e.status,
     expenseCategoryLabel(e.category), EXPENSE_TYPE_LABELS[e.type] ?? e.type,
@@ -138,7 +138,7 @@ export async function buildInvoicesExport(companyId: string, clubIds: string[], 
     orderBy: { createdAt: "desc" },
     include: { club: { select: { name: true } }, createdBy: { select: { name: true } }, legalEntity: { select: { name: true } } },
   });
-  const headers = ["Дата счёта", "Клуб", "Статус", "Юрлицо", "Поставщик", "Плательщик", "Номер счёта", "Сумма", "Статья расходов", "Срок оплаты", "Дата оплаты", "Кто создал"];
+  const headers = ["Дата счёта", "Ресторан", "Статус", "Юрлицо", "Поставщик", "Плательщик", "Номер счёта", "Сумма", "Статья расходов", "Срок оплаты", "Дата оплаты", "Кто создал"];
   const rows: CsvCell[][] = invoices.map((i) => [
     csvDate(i.invoiceDate ?? i.createdAt), i.club.name, INVOICE_STATUS_LABELS[i.status] ?? i.status,
     i.legalEntity?.name ?? "", i.counterpartyName ?? "", i.payerName ?? "", i.invoiceNumber ?? "",
@@ -159,7 +159,7 @@ export async function buildRefundsExport(companyId: string, clubIds: string[], s
     orderBy: { createdAt: "desc" },
     include: { club: { select: { name: true } }, createdBy: { select: { name: true } } },
   });
-  const headers = ["Дата возврата", "Клуб", "Статус", "Клиент", "Телефон", "Сумма", "Причина", "Проверил / согласовал", "Дата оплаты"];
+  const headers = ["Дата возврата", "Ресторан", "Статус", "Гость", "Телефон", "Сумма", "Причина", "Проверил / согласовал", "Дата оплаты"];
   const rows: CsvCell[][] = refunds.map((r) => [
     csvDate(r.refundDate ?? r.createdAt), r.club.name, APPROVAL_STATUS_LABELS[r.status] ?? r.status,
     r.clientName ?? "", r.clientPhone ?? "", csvMoney(r.amountKopeks), r.reason ?? "",

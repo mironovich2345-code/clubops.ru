@@ -5,17 +5,21 @@ import { Prisma, type ClubEmployee } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import type { Role } from "@/lib/auth";
 
-export type EmployeePosition = "manager" | "sales_manager" | "administrator" | "gym_trainer" | "group_trainer" | "night_manager";
+export type EmployeePosition = "manager" | "sales_manager" | "administrator" | "gym_trainer" | "group_trainer" | "night_manager" | "waiter" | "bartender" | "cook" | "kitchen_staff";
 
 export const EMPLOYEE_POSITIONS: ReadonlyArray<{ key: EmployeePosition; label: string }> = [
-  { key: "manager", label: "Управляющий" },
-  { key: "sales_manager", label: "Менеджер продаж" },
-  { key: "administrator", label: "Администратор" },
-  { key: "night_manager", label: "Ночной менеджер" },
+  { key: "manager", label: "Управляющий рестораном" },
+  { key: "administrator", label: "Администратор зала" },
+  { key: "night_manager", label: "Старший смены" },
+  { key: "waiter", label: "Официант" },
+  { key: "bartender", label: "Бармен" },
+  { key: "cook", label: "Повар" },
+  { key: "kitchen_staff", label: "Кухонный работник" },
 ];
 export const EMPLOYEE_POSITION_LABELS: Record<string, string> = {
   ...Object.fromEntries(EMPLOYEE_POSITIONS.map((p) => [p.key, p.label])),
   // Historical rows remain readable without exposing former sector-specific names.
+  sales_manager: "Менеджер по банкетам",
   gym_trainer: "Специалист (устаревшая категория)",
   group_trainer: "Специалист (устаревшая категория)",
 };

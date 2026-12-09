@@ -123,7 +123,7 @@ export async function resolveSchemeForCalc(args: { companyId: string; clubId: st
     if (cat) return { ok: true, scheme: cat, level: "category" };
   }
 
-  return { ok: false, reason: "not_configured", message: "Схема не настроена для этого клуба/сотрудника/категории." };
+  return { ok: false, reason: "not_configured", message: "Схема не настроена для этого ресторана/сотрудника/категории." };
 }
 
 /** Parse + re-validate a stored scheme's paramsJson into a typed SchemeParams. */

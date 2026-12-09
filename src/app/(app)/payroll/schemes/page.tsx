@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { canManagePaySchemes, payrollNavMode } from "@/lib/payroll/access";
 import { PAYROLL_POSITION_LABELS, PAYROLL_SCHEME_LABELS } from "@/lib/payroll/enums";
 import { logicalSchemeKey, isLiveForResolver } from "@/lib/payroll/scheme-version";
+import { DemoPayrollNotice } from "@/app/(app)/payroll/_components/DemoPayrollNotice";
 import { PayrollNav } from "../_components/PayrollNav";
 
 export const dynamic = "force-dynamic";
@@ -77,11 +78,12 @@ export default async function PayrollSchemesPage({ searchParams }: { searchParam
   return (
     <div className="mx-auto max-w-[1200px]">
       <PageHeader title="Схемы и версии" description="Версионируемые схемы оплаты: цепочки версий, статусы, даты действия." />
+      <DemoPayrollNotice />
       <PayrollNav mode="full" />
 
       {clubs.length > 1 ? (
         <div className="mb-4 flex flex-wrap gap-2 text-xs">
-          <FilterLink href="/payroll/schemes" active={!clubFilter}>Все филиалы</FilterLink>
+          <FilterLink href="/payroll/schemes" active={!clubFilter}>Все рестораны</FilterLink>
           {clubs.map((c) => <FilterLink key={c.id} href={`/payroll/schemes?club=${c.id}`} active={clubFilter === c.id}>{c.name}</FilterLink>)}
         </div>
       ) : null}
@@ -96,7 +98,7 @@ export default async function PayrollSchemesPage({ searchParams }: { searchParam
               <table className="w-full min-w-[820px] text-sm">
                 <thead className="border-b border-slate-200 bg-slate-50 text-left text-xs text-slate-500 dark:border-slate-800 dark:bg-slate-900/60">
                   <tr>
-                    <th className="px-4 py-2 font-medium">Филиал</th>
+                    <th className="px-4 py-2 font-medium">Ресторан</th>
                     <th className="px-4 py-2 font-medium">Категория / сотрудник</th>
                     <th className="px-4 py-2 font-medium">Версия</th>
                     <th className="px-4 py-2 font-medium">Статус</th>

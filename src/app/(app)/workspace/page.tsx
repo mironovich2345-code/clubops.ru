@@ -100,7 +100,6 @@ export default async function WorkspacePage({
   // My tasks (Part 4.2).
   const tasks = [
     { label: "Счета к оплате", count: obligations.length, href: "/invoices" },
-    { label: "Возвраты", count: refundsPending.length, href: "/refunds" },
     { label: "Расходы на проверке", count: expensesPending.length, href: "/expenses" },
     { label: "Инкассации на проверке", count: pendingCollections, href: "/collections" },
     { label: "Изъятия на проверке", count: pendingWithdrawals, href: "/collections" },
@@ -147,9 +146,9 @@ export default async function WorkspacePage({
       </div>
 
       {/* Part 4.1 — club cards */}
-      <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Филиалы</h2>
+      <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">Рестораны</h2>
       {clubCards.length === 0 ? (
-        <div className={`mb-6 px-4 py-12 text-center text-sm text-slate-500 dark:text-slate-400 ${CARD}`}>Нет доступных филиалов</div>
+        <div className={`mb-6 px-4 py-12 text-center text-sm text-slate-500 dark:text-slate-400 ${CARD}`}>Нет доступных ресторанов</div>
       ) : (
         <div className="mb-8 grid grid-cols-1 gap-4 lg:grid-cols-2">
           {clubCards.map((c) => (
@@ -185,25 +184,6 @@ export default async function WorkspacePage({
                   subtitle={`${o.clubName}${o.dueDate ? ` · до ${dueFmt.format(o.dueDate)}` : ""}`}
                   amount={formatKopeks(o.amountKopeks)}
                   overdue={Boolean(o.dueDate && dayStart(o.dueDate) < today)}
-                />
-              ))}
-            </ul>
-          )}
-        </PanelCard>
-
-        {/* Part 4.4 — refunds */}
-        <PanelCard title="Возвраты" href="/refunds" hint={`${refundsPending.length} в работе`}>
-          {recentRefunds.length === 0 ? (
-            <Empty text="Нет возвратов в работе" />
-          ) : (
-            <ul className="divide-y divide-slate-100 dark:divide-slate-800/70">
-              {recentRefunds.map((r) => (
-                <ListRow
-                  key={r.id}
-                  href={`/refunds/${r.id}`}
-                  title={r.clientName ?? "Возврат клиенту"}
-                  subtitle={`${r.club.name} · ${APPROVAL_STATUS_LABELS[r.status] ?? r.status}`}
-                  amount={formatKopeks(r.amountKopeks)}
                 />
               ))}
             </ul>

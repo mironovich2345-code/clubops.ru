@@ -11,7 +11,14 @@ const jiti = require("jiti")(import.meta.url, { alias: { "@": resolve("src"), "s
 const { demoConfig } = jiti("@/lib/demo/config.ts");
 demoConfig();
 const { prisma } = jiti("@/lib/prisma.ts");
-const { seedDemoTenant } = jiti("@/lib/demo/fixtures.ts");
+const { seedDemoTenant, DEMO_BRANCHES, DEMO_DAYS } = jiti("@/lib/demo/fixtures.ts");
+const sum = (f) => DEMO_BRANCHES.reduce((s, b) => s + f(b), 0);
+const expNet = sum(b => b.net), expRet = sum(b => b.returns), expPlan = sum(b => b.plan);
+const expInvoices = sum(b => b.invoices.reduce((s, i) => s + i.amount, 0));
+const expPaid = sum(b => b.invoices.reduce((s, i) => s + i.paid, 0));
+const expCash = sum(b => b.cashExpenses.reduce((s, [, a]) => s + a, 0));
+const expBudget = sum(b => Object.values(b.budgets).reduce((s, a) => s + a, 0));
+const NEEDS_REVIEW_INVOICE = 19_000_000; // счёт на согласовании у регионала, не признаётся
 const { purgeDemoVisit } = jiti("@/lib/demo/visits.ts");
 const { loadRecognizedExpenses } = jiti("@/lib/finance/recognized-expense.ts");
 const visits = [];
@@ -38,19 +45,19 @@ try {
   for (const v of visits) {
     const companyId = v.companyId;
     const sums = await prisma.ofdDailySalesSummary.aggregate({ where: { companyId }, _sum: { incomeTotalKopeks: true, returnTotalKopeks: true, netTotalKopeks: true } });
-    check("Fiscal gross, returns and net", () => assert.deepEqual(sums._sum, { incomeTotalKopeks: 432_000_000, returnTotalKopeks: 12_000_000, netTotalKopeks: 420_000_000 }));
+    check("Fiscal gross, returns and net", () => assert.deepEqual(sums._sum, { incomeTotalKopeks: expNet + expRet, returnTotalKopeks: expRet, netTotalKopeks: expNet }));
     const plan = await prisma.salesPlan.aggregate({ where: { companyId, planType: "total" }, _sum: { targetAmountKopeks: true } });
-    check("Revenue plan and linear 15-day forecast", () => { assert.equal(plan._sum.targetAmountKopeks, 960_000_000); assert.equal(420_000_000 * 2 / 960_000_000, .875); });
+    check("Revenue plan and linear 8-day forecast", () => { assert.equal(plan._sum.targetAmountKopeks, expPlan); assert(expNet / DEMO_DAYS * 31 / expPlan > 0.9 && expNet / DEMO_DAYS * 31 / expPlan < 1.1); });
     const employees = await prisma.clubEmployee.count({ where: { companyId, status: "active" } });
     check("48 active synthetic employees", () => assert.equal(employees, 48));
     const clubIds = JSON.parse(v.clubsJson);
-    const recognized = await loadRecognizedExpenses({ companyId, allowedClubIds: clubIds, months: ["2026-11"], db: prisma });
-    check("Canonical expense reader: 1,680,000 RUB", () => assert.equal(recognized.totalKopeks, 168_000_000));
+    const recognized = await loadRecognizedExpenses({ companyId, allowedClubIds: clubIds, months: ["2026-12"], db: prisma });
+    check("Canonical expense reader: approved invoices + verified cash expenses", () => assert.equal(recognized.totalKopeks, expInvoices + expCash));
     const budget = await prisma.budget.aggregate({ where: { companyId }, _sum: { limitAmountKopeks: true } });
-    check("Expense plan 3,000,000 RUB", () => assert.equal(budget._sum.limitAmountKopeks, 300_000_000));
+    check("Expense budgets match fixtures", () => assert.equal(budget._sum.limitAmountKopeks, expBudget));
     const invoice = await prisma.invoice.aggregate({ where: { companyId }, _sum: { amountKopeks: true } });
     const payments = await prisma.invoicePayment.aggregate({ where: { companyId, status: "confirmed" }, _sum: { amountKopeks: true } });
-    check("Invoice ledger: total 1,200,000 / paid 600,000 RUB", () => { assert.equal(invoice._sum.amountKopeks, 120_000_000); assert.equal(payments._sum.amountKopeks, 60_000_000); });
+    check("Invoice ledger: totals and payments match fixtures", () => { assert.equal(invoice._sum.amountKopeks, expInvoices + NEEDS_REVIEW_INVOICE); assert.equal(payments._sum.amountKopeks, expPaid); });
     const users = await prisma.user.findMany({ where: { id: { in: Object.values(JSON.parse(v.usersJson)) } } });
     check("No password or real email/phone in visitor users", () => assert(users.every(u => !u.passwordHash && !u.phone && u.email.endsWith("@visitor.invalid"))));
     const grants = await prisma.clubUserAccess.findMany({ where: { userId: JSON.parse(v.usersJson).manager } });

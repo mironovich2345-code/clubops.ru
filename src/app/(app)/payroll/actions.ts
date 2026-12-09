@@ -33,7 +33,7 @@ async function resolveEmployeeScope(employeeId: string, clubId?: string) {
   if (!employee) return { ok: false as const, error: "Сотрудник не найден или вне зоны доступа" };
   const targetClub = clubId ?? employee.clubId;
   if (!clubIds.includes(targetClub) || !(await canAccessClub(ctx.user.id, targetClub))) {
-    return { ok: false as const, error: "Нет доступа к выбранному клубу" };
+    return { ok: false as const, error: "Нет доступа к выбранному ресторану" };
   }
   return { ok: true as const, ctx, companyId, employee, targetClub };
 }

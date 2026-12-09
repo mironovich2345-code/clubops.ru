@@ -194,7 +194,7 @@ export type AccessibleClubRow = {
  * Every club the user may see (including archived), annotated with the company,
  * the user's effective role for that club, and active/archived status. Owners
  * see all clubs in their companies; club-scoped roles see only assigned clubs.
- * Drives the "Доступные клубы" overview in /settings.
+ * Drives the "Доступные рестораны" overview in /settings.
  */
 export async function getAccessibleClubsDetailed(user: CurrentUser): Promise<AccessibleClubRow[]> {
   const [clubs, companyRows, clubRows] = await Promise.all([
@@ -444,7 +444,7 @@ export async function userHasCompanyRole(
  * DIRECT role check: does the user hold `role` EXPLICITLY on this club (a
  * ClubUserAccess row) or company-wide (a CompanyUserAccess row) — WITHOUT any
  * ROLE_IMPLICATIONS expansion. Use this where an implied capability must NOT count,
- * e.g. confirming a "Директор → Клуб" cash transfer requires a real club manager,
+ * e.g. confirming a "Директор → Ресторан" cash transfer requires a real club manager,
  * so a regional_director (who is implied-manager via ROLE_IMPLICATIONS) is rejected.
  */
 export async function userHasDirectClubRole(

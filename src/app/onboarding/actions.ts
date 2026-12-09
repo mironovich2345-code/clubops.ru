@@ -36,7 +36,7 @@ export async function completeOnboarding(
   const city = String(formData.get("city") ?? "").trim();
 
   if (!companyName) return { ok: false, error: "Укажите название компании" };
-  if (!clubName) return { ok: false, error: "Укажите название клуба" };
+  if (!clubName) return { ok: false, error: "Укажите название ресторана" };
 
   // The first user of a new tenant becomes its owner (company + club level).
   const { companyId, clubId } = await prisma.$transaction(async (tx) => {

@@ -9,6 +9,7 @@ import { prisma } from "@/lib/prisma";
 import { getPeriodsForScope, periodLabel } from "@/lib/payroll/periods";
 import { formatKopeks } from "@/lib/money";
 import { payrollNavMode } from "@/lib/payroll/access";
+import { DemoPayrollNotice } from "@/app/(app)/payroll/_components/DemoPayrollNotice";
 import { PayrollNav } from "../_components/PayrollNav";
 
 export const dynamic = "force-dynamic";
@@ -67,6 +68,7 @@ export default async function PayrollPaymentsPage({ searchParams }: { searchPara
   return (
     <div className="mx-auto max-w-[1440px]">
       <PageHeader title="Зарплата (ФОТ)" description="Выплаты — движение денег отдельно от начисления. Сама выплата проводится в карточке расчёта сотрудника." />
+      <DemoPayrollNotice />
       <PayrollNav mode="full" />
 
       <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
@@ -81,7 +83,7 @@ export default async function PayrollPaymentsPage({ searchParams }: { searchPara
       <form method="get" className="mb-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 lg:flex lg:flex-wrap lg:items-end">
         <MonthField label="Месяц" name="month" defaultValue={month} />
         {clubs.length > 1 ? (
-          <label className="block min-w-0"><span className="mb-1 block text-xs font-medium text-[var(--text-muted)]">Филиал</span>
+          <label className="block min-w-0"><span className="mb-1 block text-xs font-medium text-[var(--text-muted)]">Ресторан</span>
             <select name="club" defaultValue={clubFilter ?? ""} className="input w-full"><option value="">все</option>{clubs.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
         ) : null}
         <label className="block min-w-0"><span className="mb-1 block text-xs font-medium text-[var(--text-muted)]">Показать</span>
@@ -96,7 +98,7 @@ export default async function PayrollPaymentsPage({ searchParams }: { searchPara
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800">
               <thead className="bg-slate-50 dark:bg-slate-800/50"><tr>
-                <Th>Сотрудник</Th><Th>Период</Th><Th>Филиал</Th>
+                <Th>Сотрудник</Th><Th>Период</Th><Th>Ресторан</Th>
                 <Th className="text-right">Начислено</Th><Th className="text-right">Авансы</Th><Th className="text-right">Выплачено</Th><Th className="text-right">Остаток</Th>
                 <Th>Статус</Th><Th className="text-right">Действие</Th>
               </tr></thead>

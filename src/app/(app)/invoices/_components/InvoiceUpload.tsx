@@ -109,7 +109,7 @@ export function InvoiceUpload({
         <Field label="Компания">
           <input value={companyName} disabled className="input bg-slate-50 text-slate-500" />
         </Field>
-        <Field label="Филиал">
+        <Field label="Ресторан">
           <select
             name="clubId"
             required
@@ -117,7 +117,7 @@ export function InvoiceUpload({
             onChange={(e) => setClubId(e.target.value)}
             className="input"
           >
-            <option value="" disabled>Выберите филиал</option>
+            <option value="" disabled>Выберите ресторан</option>
             {clubs.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name} — {c.city}

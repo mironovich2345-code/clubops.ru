@@ -193,7 +193,7 @@ export default async function ExpensesPage({
         {cardClubId ? (
           <IpCashFactBlock companyId={scope.company.id} club={{ id: cardClubId, name: clubs.find((c) => c.id === cardClubId)?.name ?? "" }} today={iso(now)} />
         ) : (
-          <div className="mb-6 rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-500 shadow-sm dark:border-slate-800 dark:bg-slate-900">Выберите один филиал, чтобы увидеть фактический остаток наличных ИП.</div>
+          <div className="mb-6 rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-500 shadow-sm dark:border-slate-800 dark:bg-slate-900">Выберите один ресторан, чтобы увидеть фактический остаток наличных ИП.</div>
         )}
       </div>
 
@@ -314,7 +314,7 @@ export default async function ExpensesPage({
                     meta={[
                       { label: "Дата", value: dateFormatter.format(expense.expenseDate) },
                       { label: "Тип", value: EXPENSE_TYPE_LABELS[expense.type] ?? expense.type },
-                      { label: "Филиал", value: `${multiCompany && expense.companyName ? expense.companyName + " · " : ""}${expense.club.name}` },
+                      { label: "Ресторан", value: `${multiCompany && expense.companyName ? expense.companyName + " · " : ""}${expense.club.name}` },
                       ...(contra ? [{ label: "Контрагент", value: contra }] : []),
                     ]}
                     action={groups ? (
@@ -485,9 +485,9 @@ async function IpCashFactBlock({ companyId, club, today }: { companyId: string; 
       {/* The card is deliberately a NARROWER set than the list below: only THIS club's
           наличные-ИП расходы (paymentMethod=cash, ИП, v2). «На проверке» здесь = статусы
           «На проверке» + «Требуют исправления» из общего списка. Поэтому суммы карточки и
-          общего списка расходов совпадать не обязаны (общий список шире по клубам/юрлицам). */}
+          общего списка расходов совпадать не обязаны (общий список шире по ресторанам/юрлицам). */}
       <p className="mt-2 text-xs text-slate-400">
-        Только наличные расходы ИП этого филиала (на проверке = ожидают проверки и на исправлении). Общий список расходов ниже шире — по всем филиалам и юрлицам в выборке.
+        Только наличные расходы ИП этого ресторана (на проверке = ожидают проверки и на исправлении). Общий список расходов ниже шире — по всем ресторанам и юрлицам в выборке.
       </p>
       <details className="mt-3">
         <summary className="cursor-pointer text-xs font-medium text-brand-700">Задать контрольный остаток ИП</summary>

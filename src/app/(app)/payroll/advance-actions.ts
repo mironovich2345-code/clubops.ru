@@ -88,7 +88,7 @@ export async function recordEmployeeAdvance(_prev: AdvanceState | undefined, for
 
   const employeeId = String(formData.get("employeeId") ?? "").trim();
   const clubId = String(formData.get("clubId") ?? "").trim();
-  if (!clubId || !ctx.allowedClubIds.includes(clubId) || !(await canAccessClub(ctx.user.id, clubId))) return fail("Клуб недоступен");
+  if (!clubId || !ctx.allowedClubIds.includes(clubId) || !(await canAccessClub(ctx.user.id, clubId))) return fail("Ресторан недоступен");
   const employee = await getEmployeeForScope(companyId, ctx.allowedClubIds, employeeId);
   if (!employee) return fail("Сотрудник вне зоны доступа");
 
@@ -223,7 +223,7 @@ export async function createApprovedAdvance(_prev: AdvanceState | undefined, for
   const companyId = ctx.selectedCompanyId;
   const employeeId = String(formData.get("employeeId") ?? "").trim();
   const clubId = String(formData.get("clubId") ?? "").trim();
-  if (!clubId || !ctx.allowedClubIds.includes(clubId) || !(await canAccessClub(ctx.user.id, clubId))) return fail("Клуб недоступен");
+  if (!clubId || !ctx.allowedClubIds.includes(clubId) || !(await canAccessClub(ctx.user.id, clubId))) return fail("Ресторан недоступен");
   if (!(await getEmployeeForScope(companyId, ctx.allowedClubIds, employeeId))) return fail("Сотрудник вне зоны доступа");
   const now = new Date();
   const m = /^(\d{4})-(\d{2})$/.exec(String(formData.get("month") ?? "").trim());
@@ -256,7 +256,7 @@ export async function increaseApprovedAmount(_prev: AdvanceState | undefined, fo
   const advanceId = String(formData.get("advanceId") ?? "").trim();
   const adv = await prisma.payrollAdvance.findUnique({ where: { id: advanceId } });
   if (!adv || adv.companyId !== ctx.selectedCompanyId) return fail("Аванс не найден");
-  if (!(await canAccessClub(ctx.user.id, adv.clubId))) return fail("Клуб недоступен");
+  if (!(await canAccessClub(ctx.user.id, adv.clubId))) return fail("Ресторан недоступен");
   const isApprover = ctx.effectiveRoles.some((r) => r === "regional_director" || r === "general_director" || r === "owner");
   if (!isApprover) return fail("Увеличение согласованной суммы утверждает регионал/ГД/собственник.");
   const newApproved = rub(formData, "approvedAmount");
@@ -280,7 +280,7 @@ export async function addAdvanceTranche(_prev: AdvanceState | undefined, formDat
   const advanceId = String(formData.get("advanceId") ?? "").trim();
   const adv = await prisma.payrollAdvance.findUnique({ where: { id: advanceId } });
   if (!adv || adv.companyId !== ctx.selectedCompanyId) return fail("Аванс не найден");
-  if (!(await canAccessClub(ctx.user.id, adv.clubId))) return fail("Клуб недоступен");
+  if (!(await canAccessClub(ctx.user.id, adv.clubId))) return fail("Ресторан недоступен");
   if (adv.status === "canceled" || adv.status === "rejected" || adv.status === "requested") return fail("Аванс не согласован для выплаты.");
 
   const method = String(formData.get("method") ?? "").trim();
@@ -345,7 +345,7 @@ export async function reverseAdvanceTranche(_prev: AdvanceState | undefined, for
   if (!tr || tr.companyId !== ctx.selectedCompanyId) return fail("Транш не найден");
   const adv = await prisma.payrollAdvance.findUnique({ where: { id: tr.employeeAdvanceId } });
   if (!adv) return fail("Аванс не найден");
-  if (!(await canAccessClub(ctx.user.id, adv.clubId))) return fail("Клуб недоступен");
+  if (!(await canAccessClub(ctx.user.id, adv.clubId))) return fail("Ресторан недоступен");
   const roles = ctx.effectiveRoles;
   const canReverse = tr.paymentMethod === "cash" ? isOperational(roles) : isAccounting(roles);
   if (!canReverse && !roles.some((r) => r === "general_director" || r === "owner")) return fail("Недостаточно прав для сторно.");

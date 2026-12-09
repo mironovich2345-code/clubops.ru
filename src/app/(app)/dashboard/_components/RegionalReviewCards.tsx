@@ -6,7 +6,6 @@ const dfmt = new Intl.DateTimeFormat("ru-RU", { day: "2-digit", month: "2-digit"
 const CARDS: { key: keyof RegionalReviewTasks; base: "invoices" | "expenses" | "refunds"; title: string; hasDue: boolean }[] = [
   { key: "invoices", base: "invoices", title: "Счета на проверке", hasDue: true },
   { key: "expenses", base: "expenses", title: "Расходы на проверке", hasDue: false },
-  { key: "refunds", base: "refunds", title: "Возвраты на проверке", hasDue: true },
 ];
 
 /**
@@ -18,7 +17,7 @@ export function RegionalReviewCards({ tasks }: { tasks: RegionalReviewTasks }) {
   return (
     <section className="mb-5">
       <h2 className="mb-2 text-sm font-semibold text-slate-700 dark:text-slate-200">Требуют внимания</h2>
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         {CARDS.map((c) => <TaskCard key={c.key} card={tasks[c.key]} title={c.title} base={c.base} hasDue={c.hasDue} />)}
       </div>
     </section>
@@ -50,7 +49,7 @@ function TaskCard({ card, title, base, hasDue }: { card: RegionalTaskCard; title
             {hasDue
               ? (card.nearestDueIso ? `Ближайший срок: ${dfmt.format(new Date(`${card.nearestDueIso}T00:00:00`))}` : "Без срока")
               : "Срок проверки не задан"}
-            {card.clubCount > 0 ? ` · клубов: ${card.clubCount}` : ""}
+            {card.clubCount > 0 ? ` · ресторанов: ${card.clubCount}` : ""}
             {card.noDue > 0 && hasDue ? ` · без срока: ${card.noDue}` : ""}
           </div>
 
@@ -65,7 +64,7 @@ function TaskCard({ card, title, base, hasDue }: { card: RegionalTaskCard; title
                   </span>
                 </li>
               ))}
-              {moreClubs > 0 ? <li className="text-xs text-slate-400 dark:text-slate-500">Ещё {moreClubs} филиал(ов)</li> : null}
+              {moreClubs > 0 ? <li className="text-xs text-slate-400 dark:text-slate-500">Ещё {moreClubs} ресторан(ов)</li> : null}
             </ul>
           ) : null}
         </>

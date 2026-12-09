@@ -59,6 +59,8 @@ export function middleware(request: NextRequest): NextResponse {
     }
     const path = request.nextUrl.pathname;
     if (path === "/" || path === "/login" || path === "/register") return NextResponse.redirect(new URL("/demo", request.url));
+    // Возвраты в ресторанном демо скрыты: рабочий процесс рассчитан на другую модель услуг.
+    if (/^\/refunds(\/|$)/.test(path)) return NextResponse.redirect(new URL("/dashboard?month=2026-12", `${request.nextUrl.protocol}//${request.headers.get("host")}`));
     if (/^\/(accept-invite|restore-account|onboarding|settings\/security|settings\/integrations|settings\/ofd|api\/cron\/ofd|api\/internal|api\/telegram|api\/ai|system)(\/|$)/.test(path)) {
       return new NextResponse("Демо: внешние интеграции и управление учётными данными отключены", { status: 403 });
     }

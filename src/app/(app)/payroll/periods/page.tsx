@@ -8,6 +8,7 @@ import { getPeriodsForScope, periodLabel, periodStatusLabel } from "@/lib/payrol
 import { canManagePayrollAssignments, payrollNavMode } from "@/lib/payroll/access";
 import { formatKopeks } from "@/lib/money";
 import { CreatePeriodForm } from "../_components/CreatePeriodForm";
+import { DemoPayrollNotice } from "@/app/(app)/payroll/_components/DemoPayrollNotice";
 import { PayrollNav } from "../_components/PayrollNav";
 import { MonthField } from "@/components/mobile/DateField";
 import { buttonClass } from "@/components/mobile/buttons";
@@ -37,7 +38,7 @@ export default async function PayrollPeriodsPage({ searchParams }: { searchParam
   const user = await requirePageAccess("payroll");
   const ctx = await getCurrentAccessContext();
   if (!ctx || !ctx.selectedCompanyId) {
-    return <NoCompanyState title="Расчётные периоды" description="Начисления зарплаты по филиалам и месяцам" />;
+    return <NoCompanyState title="Расчётные периоды" description="Начисления зарплаты по ресторанам и месяцам" />;
   }
   const companyId = ctx.selectedCompanyId;
   const sp = await searchParams;
@@ -81,7 +82,8 @@ export default async function PayrollPeriodsPage({ searchParams }: { searchParam
 
   return (
     <div className="mx-auto max-w-[1200px]">
-      <PageHeader title="Зарплата (ФОТ)" description="Расчётные периоды по филиалам и месяцам. Один период на филиал и месяц." />
+      <PageHeader title="Зарплата (ФОТ)" description="Расчётные периоды по ресторанам и месяцам. Один период на ресторан и месяц." />
+      <DemoPayrollNotice />
       <PayrollNav mode="full" />
 
       {canManagePayrollAssignments(ctx.effectiveRoles) && clubs.length > 0 ? (
@@ -97,7 +99,7 @@ export default async function PayrollPeriodsPage({ searchParams }: { searchParam
       <form method="get" className="mb-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 lg:flex lg:flex-wrap lg:items-end">
         <MonthField label="Месяц" name="month" defaultValue={monthF ?? ""} />
         {clubs.length > 1 ? (
-          <label className="block min-w-0"><span className="mb-1 block text-xs font-medium text-[var(--text-muted)]">Филиал</span>
+          <label className="block min-w-0"><span className="mb-1 block text-xs font-medium text-[var(--text-muted)]">Ресторан</span>
             <select name="club" defaultValue={clubF ?? ""} className="input w-full"><option value="">все</option>{clubs.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
         ) : null}
         <label className="block min-w-0"><span className="mb-1 block text-xs font-medium text-[var(--text-muted)]">Статус</span>
@@ -116,7 +118,7 @@ export default async function PayrollPeriodsPage({ searchParams }: { searchParam
             <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800">
               <thead className="bg-slate-50 dark:bg-slate-800/50">
                 <tr>
-                  <Th>Филиал</Th>
+                  <Th>Ресторан</Th>
                   <Th>Месяц</Th>
                   <Th>Статус</Th>
                   <Th className="text-right">Сотрудников</Th>

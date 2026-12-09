@@ -26,15 +26,15 @@ export type BudgetPreviewRow = {
 export type RawBudgetRow = { rowNum: number; clubIdCell: unknown; clubNameCell: unknown; monthCell: unknown; categoryCell: unknown; amountCell: unknown };
 
 const BUDGET_COLUMNS: ColumnSpec[] = [
-  { key: "clubId", headers: ["clubId", "ID клуба"], required: true },
-  { key: "clubName", headers: ["Клуб", "clubName"] },
+  { key: "clubId", headers: ["clubId", "ID ресторана"], required: true },
+  { key: "clubName", headers: ["Ресторан", "clubName"] },
   { key: "city", headers: ["Город", "cityName"] },
   { key: "month", headers: ["Месяц", "budgetMonth", "month"] },
   { key: "category", headers: ["Статья бюджета", "Статья", "category"], required: true },
   { key: "amount", headers: ["Сумма", "amount"], required: true },
 ];
 
-export const BUDGET_TEMPLATE_HEADER = ["clubId", "Клуб", "Город", "Месяц", "Статья бюджета", "Сумма"];
+export const BUDGET_TEMPLATE_HEADER = ["clubId", "Ресторан", "Город", "Месяц", "Статья бюджета", "Сумма"];
 
 /** Build the budget template: a row per (club × category) for the month. */
 export function buildBudgetTemplateBuffer(month: string, clubs: BudgetScopeClub[], categories: BudgetCategory[]): Buffer {
@@ -101,10 +101,10 @@ export function buildBudgetPreview(input: { rawRows: RawBudgetRow[]; scopeClubs:
     const catShown = cat?.label ?? String(raw.categoryCell ?? "—");
     const mkErr = (error: string): BudgetPreviewRow => ({ rowNum: raw.rowNum, clubId: club?.id ?? null, clubName: nameShown, category: cat?.key ?? null, categoryLabel: catShown, currentKopeks: 0, newKopeks: 0, deltaKopeks: 0, status: "error", error });
 
-    if (!club) { anyError = true; rows.push(mkErr("Клуб не найден в доступных клубах")); continue; }
+    if (!club) { anyError = true; rows.push(mkErr("Ресторан не найден в доступных ресторанах")); continue; }
     if (!cat) { anyError = true; rows.push(mkErr("Неизвестная статья бюджета")); continue; }
     const key = `${club.id}::${cat.key}`;
-    if (seen.has(key)) { anyError = true; rows.push(mkErr("Дублирующая строка по клубу и статье")); continue; }
+    if (seen.has(key)) { anyError = true; rows.push(mkErr("Дублирующая строка по ресторану и статье")); continue; }
     const monthCell = String(raw.monthCell ?? "").trim();
     if (monthCell && monthCell !== input.month) { anyError = true; rows.push(mkErr(`Месяц (${monthCell}) не совпадает с выбранным (${input.month})`)); continue; }
     if ("error" in amtParse) { anyError = true; rows.push(mkErr("Неверная сумма")); continue; }

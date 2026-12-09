@@ -44,7 +44,7 @@ function requestId(prefix: string): string {
 }
 
 function inviteScopeLabel(companyName: string, clubName: string | null): string {
-  return clubName ? `клуб «${clubName}»` : `компания «${companyName}»`;
+  return clubName ? `ресторан «${clubName}»` : `компания «${companyName}»`;
 }
 
 // Not exported: a "use server" module may only export async functions. The
@@ -90,14 +90,14 @@ export async function createInvite(
   let clubId: string | null = null;
   let clubName: string | null = null;
   if (isClubScopedRole(role)) {
-    if (!clubIdRaw) return { ok: false, error: "Для управляющего нужно выбрать клуб" };
+    if (!clubIdRaw) return { ok: false, error: "Для управляющего нужно выбрать ресторан" };
     const club = await prisma.club.findFirst({
       where: { id: clubIdRaw, companyId },
       select: { id: true, name: true },
     });
-    if (!club) return { ok: false, error: "Клуб не найден в этой компании" };
+    if (!club) return { ok: false, error: "Ресторан не найден в этой компании" };
     if (!(await canManageClubUsers(user.id, clubIdRaw))) {
-      return { ok: false, error: "Нет прав управлять этим клубом" };
+      return { ok: false, error: "Нет прав управлять этим рестораном" };
     }
     clubId = club.id;
     clubName = club.name;

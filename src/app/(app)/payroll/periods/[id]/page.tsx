@@ -5,6 +5,7 @@ import { NoCompanyState } from "@/components/NoCompanyState";
 import { requirePageAccess, getCurrentAccessContext, getUserClubs } from "@/lib/access";
 import { getPeriodForScope, periodLabel, periodStatusLabel } from "@/lib/payroll/periods";
 import { payrollNavMode } from "@/lib/payroll/access";
+import { DemoPayrollNotice } from "@/app/(app)/payroll/_components/DemoPayrollNotice";
 import { PayrollNav } from "../../_components/PayrollNav";
 import { PayrollWorkspace } from "../../_components/PayrollWorkspace";
 
@@ -39,6 +40,7 @@ export default async function PayrollPeriodPage({ params, searchParams }: { para
         </Link>
       </div>
       <PageHeader title={`${clubName} · ${periodLabel(period)}`} description={`Статус: ${periodStatusLabel(period.status)}`} />
+      <DemoPayrollNotice />
       <PayrollNav mode={navMode} />
 
       <PayrollWorkspace

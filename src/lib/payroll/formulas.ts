@@ -94,13 +94,13 @@ export function administratorSalary(inp: AdminInput): AdminResult {
 // ============================ 3. Sales manager ================================
 // Оклад за 15 смен → стоимость смены = оклад/15; часть = стоимость × фактические смены
 // (для <15 и >15 единообразно — каждая смена по стоимости смены). Процент — из ТИРОВ по
-// выполнению ОБЩЕГО плана клуба (не личного). Процент применяется ко ВСЕЙ чистой личной
+// выполнению ОБЩЕГО плана ресторана (не личного). Процент применяется ко ВСЕЙ чистой личной
 // выручке (личная − возвраты по его продажам).
 
 export type SalesManagerInput = {
   salaryFor15Kopeks: number; // оклад за 15 смен
   shifts: number;
-  clubPlanCompletionBp: number; // выполнение общего плана клуба, bp
+  clubPlanCompletionBp: number; // выполнение общего плана ресторана, bp
   percentTiers: PercentTier[]; // напр. [{0,300},{10000,400}] — настраиваемо, 3–4+ уровней
   personalSalesKopeks: number;
   returnsKopeks?: number; // возвраты ПО ЕГО продажам
@@ -156,7 +156,7 @@ export function nightManagerSalary(inp: NightManagerInput): NightManagerResult {
 }
 
 // ============================ 5. Gym trainer (ТЗ) =============================
-// Новые клиенты % + продления %; настраиваемо. Зарплата ОТ ПРОДАЖ. Кредит тренера —
+// Новые гости % + продления %; настраиваемо. Зарплата ОТ ПРОДАЖ. Кредит тренера —
 // информативный показатель, НЕ уменьшает начисление и НЕ блокирует выплату (spec §7).
 
 export type GymTrainerInput = {
@@ -181,13 +181,13 @@ export function gymTrainerSalary(inp: GymTrainerInput): GymTrainerResult {
 
 // ============================ 6. Senior gym trainer (ТЗ) =====================
 // Та же логика новых/продлений, но повышенный процент зависит от выполнения ОБЩЕГО
-// плана ПТ клуба; повышенный процент применяется ко всей личной выручке. Нет фикс.
+// плана ПТ ресторана; повышенный процент применяется ко всей личной выручке. Нет фикс.
 // оклада за руководство (spec §8). Проценты по тирам (настраиваемо).
 
 export type SeniorGymTrainerInput = {
   newSalesKopeks: number;
   renewalSalesKopeks: number;
-  clubPtCompletionBp: number; // выполнение общего плана ПТ клуба
+  clubPtCompletionBp: number; // выполнение общего плана ПТ ресторана
   newTiers: PercentTier[];
   renewalTiers: PercentTier[];
   trainerCreditKopeks?: number;
@@ -222,7 +222,7 @@ export function groupTrainerSalary(inp: GroupTrainerInput): GroupTrainerResult {
 
 // ============================ 8. Senior group trainer (ГП) ===================
 // Часы × ставка + личный процент + фикс. доплата старшего (по умолч. 5000₽) + доля от
-// ВСЕЙ выручки ГП клуба (по умолч. 10%, после возвратов). Всё настраиваемо (spec §10).
+// ВСЕЙ выручки ГП ресторана (по умолч. 10%, после возвратов). Всё настраиваемо (spec §10).
 
 export type SeniorGroupTrainerInput = {
   hours: number;
@@ -230,7 +230,7 @@ export type SeniorGroupTrainerInput = {
   personalSalesKopeks: number;
   personalRateBp: number;
   fixedBonusKopeks?: number; // default 500000 (5000₽)
-  clubGroupSalesKopeks: number; // вся выручка ГП клуба (после возвратов)
+  clubGroupSalesKopeks: number; // вся выручка ГП ресторана (после возвратов)
   clubShareBp?: number; // default 1000 (10%)
   bonusesKopeks?: number;
   deductionsKopeks?: number;

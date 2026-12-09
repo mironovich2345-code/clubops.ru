@@ -125,10 +125,10 @@ export function RefundEditForm({
         <form action={saveAction} className="rounded-lg border border-slate-200 bg-white p-5 shadow-sm">
           <input type="hidden" name="refundId" value={refund.id} />
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <Field label="Клиент">
+            <Field label="Гость">
               <input name="clientName" defaultValue={refund.clientName} className="input" />
             </Field>
-            <Field label="Телефон клиента">
+            <Field label="Телефон гостя">
               <input name="clientPhone" defaultValue={refund.clientPhone} className="input" />
             </Field>
             <Field label="Сумма, ₽">

@@ -125,9 +125,9 @@ export async function bindAstralKkt(_prev: StepMutState | undefined, formData: F
   const clubId = String(formData.get("clubId") ?? "").trim();
   const legalEntityId = String(formData.get("legalEntityId") ?? "").trim();
   if (!fnNumber) return mut("У кассы нет заводского номера ФН — привязка невозможна.");
-  if (!clubId) return mut("Выберите клуб для кассы.");
+  if (!clubId) return mut("Выберите ресторан для кассы.");
   if (!legalEntityId) return mut("Выберите юрлицо для кассы.");
-  if (!(await clubInCompany(g.companyId, clubId))) return mut("Клуб не принадлежит текущей компании.");
+  if (!(await clubInCompany(g.companyId, clubId))) return mut("Ресторан не принадлежит текущей компании.");
   if (!(await legalEntityInCompany(g.companyId, legalEntityId))) return mut("Юрлицо не принадлежит текущей компании.");
   const conn = await getAstralConnection(g.companyId);
   if (!conn?.externalOrganizationId) return mut("Сначала выберите организацию (шаг 2).");

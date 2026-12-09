@@ -44,7 +44,7 @@ export async function submitDailyCashReconciliation(
   if (!canSubmitReconciliation(ctx.effectiveRoles)) return fail("Недостаточно прав.");
   const companyId = ctx.selectedCompanyId;
   const clubId = String(formData.get("clubId") ?? "").trim();
-  if (!clubId || !ctx.allowedClubIds.includes(clubId)) return fail("Клуб недоступен.");
+  if (!clubId || !ctx.allowedClubIds.includes(clubId)) return fail("Ресторан недоступен.");
 
   const now = new Date();
   const businessDate = yesterdayLocal(now);
@@ -52,7 +52,7 @@ export async function submitDailyCashReconciliation(
   if (closed) return fail(closed);
 
   const { entities } = await buildReconciliationTargets(companyId, clubId, now);
-  if (entities.length === 0) return fail("У клуба нет активного юрлица.");
+  if (entities.length === 0) return fail("У ресторана нет активного юрлица.");
 
   const onTime = submittedOnTime(businessDate, now);
   let submittedCount = 0;

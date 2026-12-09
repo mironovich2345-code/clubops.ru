@@ -60,9 +60,9 @@ export function RefundUpload({
         <Field label="Компания">
           <input value={companyName} disabled className="input bg-slate-50 text-slate-500" />
         </Field>
-        <Field label="Филиал">
+        <Field label="Ресторан">
           <select name="clubId" required defaultValue={clubs.length === 1 ? clubs[0].id : ""} className="input">
-            {clubs.length !== 1 ? <option value="" disabled>Выберите филиал</option> : null}
+            {clubs.length !== 1 ? <option value="" disabled>Выберите ресторан</option> : null}
             {clubs.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name} — {c.city}
@@ -118,10 +118,10 @@ export function RefundUpload({
           ) : null}
 
           <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-            <Field label="Клиент">
+            <Field label="Гость">
               <input name="clientName" defaultValue={extraction.clientName ?? ""} className="input" />
             </Field>
-            <Field label="Телефон клиента">
+            <Field label="Телефон гостя">
               <input name="clientPhone" defaultValue={extraction.clientPhone ?? ""} className="input" />
             </Field>
             <Field label="Сумма, ₽">

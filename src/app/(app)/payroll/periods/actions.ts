@@ -73,7 +73,7 @@ export async function createPayrollPeriod(
 
   const clubId = String(formData.get("clubId") ?? "").trim();
   if (!clubId || !clubIds.includes(clubId) || !(await canAccessClub(ctx.user.id, clubId))) {
-    return { ok: false, fieldErrors: { clubId: "Нет доступа к выбранному клубу" } };
+    return { ok: false, fieldErrors: { clubId: "Нет доступа к выбранному ресторану" } };
   }
   const monthRaw = String(formData.get("month") ?? "").trim();
   const m = /^(\d{4})-(\d{2})$/.exec(monthRaw);
@@ -673,7 +673,7 @@ async function pickPaymentLegalEntity(
 ): Promise<{ legalEntityId: string; walletId: string | null } | { error: string }> {
   const { ooo, ip } = await getActiveClubLegalEntities(clubId);
   if (method === "cash") {
-    if (!ip) return { error: "У филиала нет активного ИП для наличной выплаты." };
+    if (!ip) return { error: "У ресторана нет активного ИП для наличной выплаты." };
     if (chosenId && chosenId !== ip.id) return { error: "Наличная выплата возможна только из ИП." };
     const walletId = roles.includes("regional_director")
       ? await ensureRegionalCashWallet(companyId, clubId, ip.id, userId)
@@ -682,8 +682,8 @@ async function pickPaymentLegalEntity(
   }
   // bank: ООО or ИП of the club
   const allowed = [ooo?.id, ip?.id].filter((x): x is string => Boolean(x));
-  if (allowed.length === 0) return { error: "У филиала нет активного юрлица для безналичной выплаты." };
-  if (chosenId && !allowed.includes(chosenId)) return { error: "Выбранное юрлицо не относится к клубу." };
+  if (allowed.length === 0) return { error: "У ресторана нет активного юрлица для безналичной выплаты." };
+  if (chosenId && !allowed.includes(chosenId)) return { error: "Выбранное юрлицо не относится к ресторану." };
   return { legalEntityId: chosenId ?? ooo?.id ?? ip!.id, walletId: null };
 }
 

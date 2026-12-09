@@ -9,6 +9,7 @@ import { getEmployeesForScope } from "@/lib/club-employees";
 import { canManagePayrollAssignments, payrollNavMode } from "@/lib/payroll/access";
 import { PAYROLL_POSITION_LABELS } from "@/lib/payroll/enums";
 import { formatKopeks } from "@/lib/money";
+import { DemoPayrollNotice } from "@/app/(app)/payroll/_components/DemoPayrollNotice";
 import { PayrollNav } from "../_components/PayrollNav";
 import { AdvanceCreateForm, type AdvanceEmployeeOption } from "../_components/AdvanceCreateForm";
 import { approveEmployeeAdvance, cancelEmployeeAdvance } from "../advance-actions";
@@ -82,6 +83,7 @@ export default async function PayrollAdvancesPage({ searchParams }: { searchPara
   return (
     <div className="mx-auto max-w-[1440px]">
       <PageHeader title="Зарплата (ФОТ)" description="Авансы. Можно создавать до расчётного периода — они привяжутся к расчёту автоматически." />
+      <DemoPayrollNotice />
       <PayrollNav mode={payrollNavMode(ctx.effectiveRoles)} />
 
       <div className="mb-4">
@@ -102,7 +104,7 @@ export default async function PayrollAdvancesPage({ searchParams }: { searchPara
       <form method="get" className="mb-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 lg:flex lg:flex-wrap lg:items-end">
         <MonthField label="Месяц" name="month" defaultValue={month} />
         {clubs.length > 1 ? (
-          <label className="block min-w-0"><span className="mb-1 block text-xs font-medium text-[var(--text-muted)]">Филиал</span>
+          <label className="block min-w-0"><span className="mb-1 block text-xs font-medium text-[var(--text-muted)]">Ресторан</span>
             <select name="club" defaultValue={clubFilter ?? ""} className="input w-full"><option value="">все</option>{clubs.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}</select></label>
         ) : null}
         <label className="block min-w-0"><span className="mb-1 block text-xs font-medium text-[var(--text-muted)]">Статус</span>
@@ -143,7 +145,7 @@ export default async function PayrollAdvancesPage({ searchParams }: { searchPara
           <div className="overflow-x-auto">
             <table className="min-w-full divide-y divide-slate-200 dark:divide-slate-800">
               <thead className="bg-slate-50 dark:bg-slate-800/50"><tr>
-                <Th>Сотрудник</Th><Th>Филиал</Th><Th>Должность</Th><Th>Дата</Th>
+                <Th>Сотрудник</Th><Th>Ресторан</Th><Th>Должность</Th><Th>Дата</Th>
                 <Th className="text-right">Запрошено</Th><Th className="text-right">Заработано</Th><Th className="text-right">Выплачено</Th>
                 <Th>Способ</Th><Th>Статус</Th><Th className="text-right">Действие</Th>
               </tr></thead>

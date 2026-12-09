@@ -19,7 +19,7 @@ export function generateMetadata(): Metadata {
       default: "CLUB-OPS",
       template: "%s · CLUB-OPS",
     },
-    description: "Операционная система управления сетью филиалов",
+    description: "Операционная система управления сетью ресторанов",
     // The web app manifest link is auto-injected by App Router src/app/manifest.ts.
     appleWebApp: {
       capable: true,

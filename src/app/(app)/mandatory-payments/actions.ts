@@ -45,10 +45,10 @@ export async function createOrUpdateMandatoryPayment(
   const notes = String(formData.get("notes") ?? "").trim() || null;
 
   if (!clubId || !ctx.allowedClubIds.includes(clubId) || !(await canAccessClub(ctx.user.id, clubId))) {
-    return { ok: false, error: "Нет доступа к выбранному клубу" };
+    return { ok: false, error: "Нет доступа к выбранному ресторану" };
   }
   const club = await prisma.club.findUnique({ where: { id: clubId }, select: { companyId: true } });
-  if (!club || club.companyId !== companyId) return { ok: false, error: "Клуб не найден" };
+  if (!club || club.companyId !== companyId) return { ok: false, error: "Ресторан не найден" };
   if (!MANDATORY_CATEGORY_KEYS.has(category)) return { ok: false, error: "Неверная категория" };
   if (!title) return { ok: false, error: "Укажите название" };
   if (!isValidRecurrence(recurrence)) return { ok: false, error: "Неверный тип повтора" };

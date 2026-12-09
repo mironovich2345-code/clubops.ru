@@ -64,7 +64,7 @@ export default async function DashboardPage({
 
   const scope = await getCurrentCompanyAndClub(user);
   if (!scope.company) {
-    return <NoCompanyState title="Дашборд" description="Обзор филиалов" />;
+    return <NoCompanyState title="Дашборд" description="Обзор ресторанов" />;
   }
   const companyId = scope.company.id;
   const companyName = scope.company.name;
@@ -176,7 +176,7 @@ export default async function DashboardPage({
           <div>
             <PageHeader title="Дашборд" description={scopeHeading} />
             <div className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-              Сетей: {strategic.filteredCompanyIds.length} · Филиалов: {strategic.filteredClubs.length}
+              Сетей: {strategic.filteredCompanyIds.length} · Ресторанов: {strategic.filteredClubs.length}
               {strategic.selectedCity ? ` · Город: ${strategic.selectedCity}` : ""} · {monthLabel}
             </div>
           </div>
@@ -200,11 +200,11 @@ export default async function DashboardPage({
           />
         ) : null}
 
-        {/* Обзор клубов карточками. Подробные таблицы (ОФД сегодня/вчера/темп, ООО/ИП,
+        {/* Обзор ресторанов карточками. Подробные таблицы (ОФД сегодня/вчера/темп, ООО/ИП,
             статьи доходов) остаются в Аналитике и /analytics/ofd-sales. */}
         {strategic.accessibleClubs.length === 0 ? (
           <div className={`px-4 py-16 text-center text-sm text-slate-500 dark:text-slate-400 ${CARD}`}>
-            Нет доступных сетей или филиалов
+            Нет доступных сетей или ресторанов
           </div>
         ) : (
           <ClubCardsGrid
@@ -255,7 +255,7 @@ export default async function DashboardPage({
   // scope: owner/GD -> all company clubs; regional -> assigned; manager -> own.
   const clubs = await getUserClubs(user.id, companyId);
 
-  // Обзор клубов карточками — per-club ОФД + расходы + факт-остаток (одна поверхность
+  // Обзор ресторанов карточками — per-club ОФД + расходы + факт-остаток (одна поверхность
   // с Аналитикой). If the topbar selected a single club, show only that card.
   const selectedClubId = scope.club?.id ?? null;
   const cardClubs = (selectedClubId ? clubs.filter((c) => c.id === selectedClubId) : clubs).map((c) => ({ id: c.id, name: c.name, city: c.city ?? "" }));
@@ -275,7 +275,7 @@ export default async function DashboardPage({
   return (
     <div className="mx-auto max-w-[1440px]">
       <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-        <PageHeader title="Дашборд" description="Обзор филиалов" />
+        <PageHeader title="Дашборд" description="Обзор ресторанов" />
         <div className="w-full sm:w-auto">
           <DashboardMonthSelector monthLabel={monthLabel} prevMonth={prevMonth} nextMonth={nextMonth} isCurrent={isCurrentMonth} />
         </div>
@@ -296,7 +296,7 @@ export default async function DashboardPage({
         />
       ) : null}
 
-      {/* Обзор клубов карточками. Подробные ОФД-таблицы — в Аналитике и ОФД-сверке. */}
+      {/* Обзор ресторанов карточками. Подробные ОФД-таблицы — в Аналитике и ОФД-сверке. */}
       <ClubCardsGrid
         cards={cards}
         showSales={canSeeOfdSales}

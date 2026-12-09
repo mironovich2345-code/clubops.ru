@@ -33,7 +33,7 @@ export default async function SimpleExpensePage() {
 
   return (
     <div>
-      <PageHeader title="Новый расход" description="Упрощённый расход филиала (оплата наличными из ИП филиала)" />
+      <PageHeader title="Новый расход" description="Упрощённый расход ресторана (оплата наличными из ИП ресторана)" />
       <div className="mt-4">
         <SimpleExpenseForm
           demo={isDemo()}

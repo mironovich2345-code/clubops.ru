@@ -37,7 +37,7 @@ export default async function AcceptInvitePage({
               <Details
                 email={inv.email}
                 roleLabel={INVITE_ROLE_LABELS[inv.role] ?? inv.role}
-                scopeLabel={inv.club ? `клуб «${inv.club.name}»` : `компания «${inv.company.name}»`}
+                scopeLabel={inv.club ? `ресторан «${inv.club.name}»` : `компания «${inv.company.name}»`}
               />
               <form action={acceptInvite} className="mt-3">
                 <input type="hidden" name="inviteId" value={inv.id} />
@@ -73,7 +73,7 @@ export default async function AcceptInvitePage({
 
   const roleLabel = INVITE_ROLE_LABELS[invite.role] ?? invite.role;
   const scopeLabel = invite.club
-    ? `клуб «${invite.club.name}»`
+    ? `ресторан «${invite.club.name}»`
     : `компания «${invite.company.name}»`;
 
   if (!user) {

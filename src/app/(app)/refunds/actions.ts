@@ -105,7 +105,7 @@ export async function uploadAndAnalyzeRefund(
 
   const clubId = String(formData.get("clubId") ?? "").trim();
   if (!clubId || !ctx.allowedClubIds.includes(clubId) || !(await canAccessClub(ctx.user.id, clubId))) {
-    return { ok: false, error: "Нет доступа к выбранному клубу" };
+    return { ok: false, error: "Нет доступа к выбранному ресторану" };
   }
 
   const docTypeRaw = String(formData.get("docType") ?? "other").trim();
@@ -175,11 +175,11 @@ export async function saveRefund(
 
   const clubId = String(formData.get("clubId") ?? "").trim();
   if (!clubId || !ctx.allowedClubIds.includes(clubId) || !(await canAccessClub(ctx.user.id, clubId))) {
-    return { ok: false, error: "Нет доступа к выбранному клубу" };
+    return { ok: false, error: "Нет доступа к выбранному ресторану" };
   }
   const companyId = await clubCompanyId(clubId);
   if (!companyId || companyId !== ctx.selectedCompanyId) {
-    return { ok: false, error: "Клуб не найден" };
+    return { ok: false, error: "Ресторан не найден" };
   }
 
   const parsed = parseRefundFields(formData);

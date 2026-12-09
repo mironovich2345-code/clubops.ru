@@ -16,14 +16,22 @@ export const PAYROLL_POSITIONS = [
   "senior_group_trainer", // старший тренер групповых программ
   "group_trainer",
   "regional_director",
+  "waiter",
+  "bartender",
+  "cook",
+  "kitchen_staff",
 ] as const;
 export type PayrollPosition = (typeof PAYROLL_POSITIONS)[number];
 
 export const PAYROLL_POSITION_LABELS: Record<string, string> = {
-  manager: "Управляющий",
-  sales_manager: "Менеджер продаж",
-  administrator: "Администратор",
-  night_manager: "Ночной менеджер",
+  manager: "Управляющий рестораном",
+  sales_manager: "Менеджер по банкетам",
+  administrator: "Администратор зала",
+  night_manager: "Старший смены",
+  waiter: "Официант",
+  bartender: "Бармен",
+  cook: "Повар",
+  kitchen_staff: "Кухонный работник",
   head_gym_trainer: "Специалист (специальная схема)",
   gym_trainer: "Специалист (специальная схема)",
   senior_group_trainer: "Специалист (специальная схема)",
@@ -81,7 +89,7 @@ export const PAYROLL_SCHEME_LABELS: Record<string, string> = {
   mixed: "Смешанная",
   role_club_manager: "Управляющий (план-факт по направлениям услуг)",
   role_administrator: "Администратор (ставка × смены)",
-  role_sales_manager: "Менеджер продаж (оклад/15 + % по плану филиала)",
+  role_sales_manager: "Менеджер продаж (оклад/15 + % по плану ресторана)",
   role_night_manager: "Ночной менеджер (ставка × смены + %)",
   role_gym_trainer: "Специализированная схема (не для универсального демо)",
   role_gym_head_trainer: "Специализированная схема (не для универсального демо)",

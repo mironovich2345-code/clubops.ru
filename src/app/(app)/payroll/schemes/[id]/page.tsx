@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { canManagePaySchemes, canActivateScheme, payrollNavMode } from "@/lib/payroll/access";
 import { PAYROLL_POSITION_LABELS, PAYROLL_SCHEME_LABELS } from "@/lib/payroll/enums";
 import { logicalSchemeKey, describeParamRows, diffParamRows } from "@/lib/payroll/scheme-version";
+import { DemoPayrollNotice } from "@/app/(app)/payroll/_components/DemoPayrollNotice";
 import { PayrollNav } from "../../_components/PayrollNav";
 import { SchemeLifecycleActions } from "../../_components/SchemeLifecycleActions";
 
@@ -72,6 +73,7 @@ export default async function SchemeVersionChainPage({ params }: { params: Promi
     <div className="mx-auto max-w-[900px]">
       <div className="mb-4"><Link href="/payroll/schemes" className="text-sm text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">← Схемы и версии</Link></div>
       <PageHeader title={targetLabel} description={`${clubName} · ${PAYROLL_SCHEME_LABELS[anchor.schemeType] ?? anchor.schemeType} · ${chain.length} верс.`} />
+      <DemoPayrollNotice />
       <PayrollNav mode="full" />
 
       <p className="mb-5 break-all text-[11px] text-slate-400">Логический ключ: {logicalSchemeKey(anchor)}</p>

@@ -30,13 +30,13 @@ export function NewRefundStarter({ clubs, defaultClubId }: { clubs: Club[]; defa
     <div className="mx-auto mt-4 w-full max-w-lg rounded-lg border border-slate-200 bg-white p-4 shadow-sm">
       {clubs.length > 1 ? (
         <label className="block">
-          <span className="mb-1 block text-sm font-medium text-slate-700">Филиал</span>
+          <span className="mb-1 block text-sm font-medium text-slate-700">Ресторан</span>
           <select value={clubId} onChange={(e) => setClubId(e.target.value)} className="input w-full">
             {clubs.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>
         </label>
       ) : (
-        <div className="text-sm text-slate-600">Филиал: <span className="font-medium text-slate-800">{clubs[0]?.name ?? "—"}</span></div>
+        <div className="text-sm text-slate-600">Ресторан: <span className="font-medium text-slate-800">{clubs[0]?.name ?? "—"}</span></div>
       )}
 
       <p className="mt-4 rounded-lg border border-slate-200 p-3 text-sm text-slate-700 dark:text-slate-200">Возврат по договору на услуги</p>

@@ -44,8 +44,8 @@ export async function createClubEmployee(
   const fieldErrors: EmployeeFormState["fieldErrors"] = {};
   if (!fullName) fieldErrors.fullName = "Укажите ФИО";
   if (!position || !EMPLOYEE_POSITION_KEYS.has(position)) fieldErrors.position = "Выберите должность";
-  if (!clubId) fieldErrors.clubId = "Выберите клуб";
-  else if (!clubIds.includes(clubId)) fieldErrors.clubId = "Нет доступа к выбранному клубу";
+  if (!clubId) fieldErrors.clubId = "Выберите ресторан";
+  else if (!clubIds.includes(clubId)) fieldErrors.clubId = "Нет доступа к выбранному ресторану";
   if (Object.keys(fieldErrors).length > 0) return { ok: false, fieldErrors };
 
   // Soft duplicate guard: same active person at the same position + club.
@@ -54,7 +54,7 @@ export async function createClubEmployee(
     select: { id: true },
   });
   if (dup) {
-    return { ok: false, error: "Активный сотрудник с таким ФИО и должностью уже есть в этом клубе" };
+    return { ok: false, error: "Активный сотрудник с таким ФИО и должностью уже есть в этом ресторане" };
   }
 
   const employee = await prisma.clubEmployee.create({
