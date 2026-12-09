@@ -18,12 +18,6 @@ const SOURCES: { page: AppPage; href: string; title: string; description: string
     title: "Счета и документы поставщиков",
     description: "В карточке счёта доступны исходные файлы и история согласования.",
   },
-  {
-    page: "refunds",
-    href: "/refunds",
-    title: "Заявления и документы возвратов",
-    description: "Откройте доступный возврат, чтобы увидеть его документы и этапы согласования.",
-  },
 ];
 
 export default async function DocumentsPage() {

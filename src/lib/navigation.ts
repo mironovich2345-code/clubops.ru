@@ -50,7 +50,7 @@ export const NAV_SECTIONS: ReadonlyArray<NavSection> = [
   { type: "item", page: "dashboard" },
   { type: "item", page: "analytics" },
   { type: "item", page: "ofd_sales" },
-  { type: "group", id: "finance", label: "Финансы", pages: ["expenses", "collections", "invoices", "refunds"] },
+  { type: "group", id: "finance", label: "Финансы", pages: ["expenses", "collections", "invoices"] },
   // "mandatory_payments" and "balances" routes stay accessible (ROLE_PAGE_ACCESS)
   // but are no longer separate menu items — mandatory payments live inside the
   // payment calendar and balances are surfaced in dashboard cards.

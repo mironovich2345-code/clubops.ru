@@ -187,7 +187,7 @@ export async function seedDemoTenant(tx: Prisma.TransactionClient) {
       await tx.payrollCalculation.create({ data: { ...common, payrollPeriodId: period.id, employeeId: employee.id, roleSnapshot: position, schemeSnapshotJson: JSON.stringify({ schemeType: "salary_by_shifts", params }),
         baseSalaryKopeks: params.baseKopeks, shifts: DEMO_SHIFTS_DONE, automaticAmountKopeks: calc.amountKopeks, ...totals, status: "draft", detailsJson: JSON.stringify({ breakdown: calc.breakdown, flags: calc.flags, warnings: calc.warnings, inputJson: JSON.stringify({ actualShifts: DEMO_SHIFTS_DONE }) }), calculatedAt: at(8) } });
     }
-    await tx.refund.create({ data: { ...common, createdByUserId: creator, clientName: `Демо Гость ${index + 1}`, amountKopeks: 500_000, refundResultAmountKopeks: 500_000, reason: "Возврат депозита за банкет (демо)", refundDate: at(8), plannedRefundDate: at(12), status: "needs_review", entryVersion: 1, contractNumber: `DEMO-R-${index + 1}` } });
+    // Возвраты (заявления по абонементам) в ресторанном демо скрыты и не заполняются.
     await tx.mandatoryPaymentPlan.create({ data: { ...common, category: "utilities", title: "Коммунальные услуги (демо)", amountKopeks: branch.utilitiesPlan, dueDate: at(27), recurrence: "once", createdByUserId: users.owner } });
   }
   return { companyId, users, clubs };
