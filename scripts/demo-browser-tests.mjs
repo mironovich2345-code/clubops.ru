@@ -36,7 +36,7 @@ async function visitor(ip) {
   page.on("pageerror", e => failures.push(e.message));
   await page.goto("/demo");
   await page.getByRole("button", { name: "Посмотреть демо", exact: true }).click();
-  await page.waitForURL("**/dashboard?month=2026-11");
+  await page.waitForURL("**/dashboard?month=2026-12");
   await page.locator("h1").waitFor();
   const companyId = (await context.cookies()).find(c => c.name === "scope_company").value;
   return { context, page, companyId };
@@ -46,7 +46,7 @@ async function switchRole(page, role, branch = "0") {
   await page.locator('select[name="role"]').selectOption(role);
   await page.locator('select[name="club"]').selectOption(branch);
   await page.getByRole("button", { name: "Посмотреть демо", exact: true }).click();
-  await page.waitForURL(role === "accountant" ? "**/workspace" : "**/dashboard?month=2026-11");
+  await page.waitForURL(role === "accountant" ? "**/workspace" : "**/dashboard?month=2026-12");
   await page.waitForLoadState("networkidle");
 }
 try {
@@ -64,7 +64,7 @@ try {
   assert.equal(await a.page.getByRole("region", { name: "Демонстрационный период" }).count(), 0);
   assert.equal(await a.page.locator('aside[aria-label="Демонстрационная версия"]').count(), 1);
   pass("Financial summary only on dashboard; compact demo strip on other screens");
-  await a.page.goto("/dashboard?month=2026-11");
+  await a.page.goto("/dashboard?month=2026-12");
   if (process.env.DEMO_QA_WORKFLOWS_ONLY === "1") console.log("SKIP responsive matrix (workflow-only diagnostic run)");
   for (const width of process.env.DEMO_QA_WORKFLOWS_ONLY === "1" ? [] : [375, 390, 768, 1024, 1440]) {
     await a.page.setViewportSize({ width, height: 900 });
@@ -95,7 +95,7 @@ try {
   assert.equal(await a.page.getByRole("region", { name: "Демонстрационный период" }).count(), 0);
   const invoice = await db.invoice.findFirst({ where: { companyId: a.companyId, status: "partially_paid" } });
   await a.page.goto(`/invoices/${invoice.id}`);
-  await a.page.locator('[name="paymentDate"]').fill("2026-11-15");
+  await a.page.locator('[name="paymentDate"]').fill("2026-12-15");
   const payForm = a.page.getByRole("button", { name: "Сохранить оплату", exact: true }).locator("xpath=ancestor::form");
   const foreignPaymentCount = await db.invoicePayment.count({ where: { invoiceId: foreignInvoice.id } });
   await payForm.locator('[name="invoiceId"]').evaluate((el, value) => { el.value = value; }, foreignInvoice.id);
@@ -128,7 +128,7 @@ try {
     a.page.waitForResponse(r => r.url().endsWith("/api/demo/session") && r.request().method() === "POST"),
     a.page.getByRole("button", { name: "Сбросить данные и начать заново", exact: true }).click(),
   ]);
-  await a.page.waitForURL("**/dashboard?month=2026-11");
+  await a.page.waitForURL("**/dashboard?month=2026-12");
   await a.page.waitForFunction(() => document.readyState === "complete");
   await a.page.waitForLoadState("networkidle");
   assert.equal(await db.company.count({ where: { id: a.companyId } }), 0);

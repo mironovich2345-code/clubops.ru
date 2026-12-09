@@ -7,7 +7,7 @@ const require=createRequire(import.meta.url),{chromium}=require('playwright');
 const {origin}=require('jiti')(import.meta.url)('../src/lib/demo/config.ts').demoConfig();
 const {PrismaClient}=await import('@prisma/client');const db=new PrismaClient();
 const browser=await chromium.launch({headless:true,executablePath:process.env.DEMO_CHROMIUM_PATH||'/usr/bin/chromium'});
-const inventory=JSON.parse(readFileSync('docs/demo/screen-inventory-2026-11-17.json'));
+const inventory=JSON.parse(readFileSync('docs/demo/screen-inventory-2026-12-17.json'));
 const screens=inventory.filter(i=>i.kind==='screen'&&i.file.includes('(app)'));
 const contexts=[],rows=[],issues=[],errors=[],externals=[],accessibility=[],checks=[];
 const out='artifacts/final-audit';mkdirSync(out,{recursive:true});
@@ -15,7 +15,7 @@ const axePath=process.env.DEMO_AXE_PATH;
 const check=n=>{checks.push(n);console.log('PASS',n)};
 const capture=new Set(['/dashboard','/analytics','/invoices','/payroll','/refunds','/budgets','/documents','/demo']);
 const forbidden=/тренер|трениров|фитнес|абонемент|(?<![А-Яа-яA-Za-z])(?:ТЗ|ГП|ПТ)(?![А-Яа-яA-Za-z])/u;
-async function selectRole(page,role,club='0'){await page.goto(origin+'/demo');await page.locator('[name="role"]').selectOption(role);await page.locator('[name="club"]').selectOption(club);await page.getByRole('button',{name:'Посмотреть демо',exact:true}).click();await page.waitForURL(role==='accountant'?'**/workspace':'**/dashboard?month=2026-11');await page.waitForLoadState('networkidle')}
+async function selectRole(page,role,club='0'){await page.goto(origin+'/demo');await page.locator('[name="role"]').selectOption(role);await page.locator('[name="club"]').selectOption(club);await page.getByRole('button',{name:'Посмотреть демо',exact:true}).click();await page.waitForURL(role==='accountant'?'**/workspace':'**/dashboard?month=2026-12');await page.waitForLoadState('networkidle')}
 try{
 for(const [index,role] of ['owner','general_director','regional_director','manager','accountant'].entries()){
  const context=await browser.newContext({baseURL:origin,extraHTTPHeaders:{'x-forwarded-for':`198.51.100.${30+index}`},viewport:{width:1440,height:1000}});contexts.push(context);context.on('request',r=>{if(new URL(r.url()).origin!==origin)externals.push(r.url())});
@@ -27,11 +27,11 @@ for(const [index,role] of ['owner','general_director','regional_director','manag
  const advance=await db.payrollAdvance.create({data:{companyId,clubId:club.id,employeeId:employee.id,periodYear:2026,periodMonth:11}});
  const request=await db.payrollChangeRequest.create({data:{companyId,clubId:club.id,employeeId:employee.id,payrollCalculationId:calc.id,requestType:'period_adjustment',fieldType:'one_time_bonus',proposedValueJson:'10000',reason:'Синтетическая заявка для QA',requestedById:users.regional_director}});
  const connection=await db.ofdConnection.findFirst({where:{companyId}});
- const cashier=await db.ofdCashierIdentity.create({data:{companyId,clubId:club.id,ofdConnectionId:connection.id,rawName:employee.fullName,normalizedName:employee.fullName.toLowerCase(),firstSeenAt:new Date('2026-11-01'),lastSeenAt:new Date('2026-11-15'),identityKey:companyId+':audit'}});
- const report=await db.salesReport.create({data:{companyId,clubId:club.id,reportDate:new Date('2026-11-15'),createdByUserId:users.manager}});
+ const cashier=await db.ofdCashierIdentity.create({data:{companyId,clubId:club.id,ofdConnectionId:connection.id,rawName:employee.fullName,normalizedName:employee.fullName.toLowerCase(),firstSeenAt:new Date('2026-12-01'),lastSeenAt:new Date('2026-12-15'),identityKey:companyId+':audit'}});
+ const report=await db.salesReport.create({data:{companyId,clubId:club.id,reportDate:new Date('2026-12-15'),createdByUserId:users.manager}});
  const draft=await db.refund.create({data:{companyId,clubId:club.id,createdByUserId:users.manager,entryVersion:2,returnType:'membership',status:'draft',reason:'Синтетическая заявка для QA'}});
 
- function pathFor(route){let url=route;if(url.startsWith('/payroll/advances/'))url=url.replace('[id]',advance.id);else if(url.startsWith('/payroll/change-requests/'))url=url.replace('[id]',request.id);else if(url.startsWith('/payroll/ofd-cashiers/'))url=url.replace('[id]',cashier.id);else if(url.startsWith('/sales/reports/'))url=url.replace('[id]',report.id);else if(url.startsWith('/refunds/new/'))url=url.replace('[id]',draft.id);else if(url.startsWith('/payroll/periods/'))url=url.replace('[id]',period.id).replace('[calculationId]',calc.id);else if(url.startsWith('/payroll/employees/'))url=url.replace('[id]',employee.id);else if(url.startsWith('/payroll/schemes/'))url=url.replace('[id]',scheme.id);else if(url.startsWith('/expenses/'))url=url.replace('[id]',expense.id);else if(url.startsWith('/invoices/'))url=url.replace('[id]',invoice.id);else if(url.startsWith('/refunds/'))url=url.replace('[id]',refund.id);if(url.includes('['))return null;if(url==='/analytics/expenses')url+='?category=household&from=2026-11-01&to=2026-11-30';return url}
+ function pathFor(route){let url=route;if(url.startsWith('/payroll/advances/'))url=url.replace('[id]',advance.id);else if(url.startsWith('/payroll/change-requests/'))url=url.replace('[id]',request.id);else if(url.startsWith('/payroll/ofd-cashiers/'))url=url.replace('[id]',cashier.id);else if(url.startsWith('/sales/reports/'))url=url.replace('[id]',report.id);else if(url.startsWith('/refunds/new/'))url=url.replace('[id]',draft.id);else if(url.startsWith('/payroll/periods/'))url=url.replace('[id]',period.id).replace('[calculationId]',calc.id);else if(url.startsWith('/payroll/employees/'))url=url.replace('[id]',employee.id);else if(url.startsWith('/payroll/schemes/'))url=url.replace('[id]',scheme.id);else if(url.startsWith('/expenses/'))url=url.replace('[id]',expense.id);else if(url.startsWith('/invoices/'))url=url.replace('[id]',invoice.id);else if(url.startsWith('/refunds/'))url=url.replace('[id]',refund.id);if(url.includes('['))return null;if(url==='/analytics/expenses')url+='?category=household&from=2026-12-01&to=2026-12-30';return url}
  const available=[];
  for(const s of screens){const url=pathFor(s.route);if(!url){rows.push({role,route:s.route,result:'not-tested-no-fixture'});continue}const response=await page.goto(url);const text=await page.locator('body').innerText();const actual=new URL(page.url()).pathname;let result;
  if(s.demoLimit.startsWith('Blocked')){result=response.status()===403?'blocked':'unexpected-demo-gate';}
