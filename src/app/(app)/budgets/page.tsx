@@ -280,6 +280,7 @@ export default async function BudgetsPage({
             </Link>
           ))}
         </div>
+        <div className="overflow-x-auto">
         <table className="min-w-full divide-y divide-slate-200">
           <thead className="bg-slate-50">
             <tr>
@@ -330,6 +331,7 @@ export default async function BudgetsPage({
             )}
           </tbody>
         </table>
+        </div>
       </div>
       </>
       )}

@@ -19,7 +19,7 @@ export const DEMO_BRANCHES = [
     cashExpenses: [["consumables", 1_800_000], ["household", 600_000], ["consumables", 1_200_000], ["household", 400_000], ["consumables", 900_000]],
     invoices: [
       { title: "Мясо и рыба", category: "consumables", amount: 42_000_000, paid: 42_000_000, due: 5 },
-      { title: "Овощи, зелень, молочная продукция", category: "consumables", amount: 21_000_000, paid: 10_500_000, due: 12 },
+      { title: "Овощи, зелень, молочная продукция", category: "consumables", amount: 21_000_000, paid: 0, due: 12 },
       { title: "Напитки и бар", category: "consumables", amount: 19_000_000, paid: 0, due: 14 },
     ], rentPlan: 130_000_000, utilitiesPlan: 26_000_000 },
   { name: "Северный", net: 150_000_000, plan: 570_000_000, returns: 1_000_000, cashShare: 0.2, mix: [58, 27], cash: 22_000_000, employees: 16,
@@ -37,7 +37,7 @@ export const DEMO_BRANCHES = [
     cashExpenses: [["consumables", 1_400_000], ["household", 400_000], ["consumables", 900_000], ["household", 300_000], ["consumables", 600_000]],
     invoices: [
       { title: "Мясо и рыба", category: "consumables", amount: 20_500_000, paid: 20_500_000, due: 5 },
-      { title: "Овощи, зелень, молочная продукция", category: "consumables", amount: 11_000_000, paid: 5_500_000, due: 13 },
+      { title: "Овощи, зелень, молочная продукция", category: "consumables", amount: 11_000_000, paid: 0, due: 13 },
       { title: "Закупка алкоголя к новогоднему сезону", category: "consumables", amount: 52_000_000, paid: 0, due: 13 },
     ], rentPlan: 78_000_000, utilitiesPlan: 14_000_000 },
 ] as const;
@@ -159,6 +159,12 @@ export async function seedDemoTenant(tx: Prisma.TransactionClient) {
       await tx.budgetApprovalRequest.create({ data: { companyId, clubId, category: "advertising", month: "2026-12", requestedAmountKopeks: 12_000_000, currentLimitAmountKopeks: adv.amount, overByAmountKopeks: 4_000_000, overByPercent: 50,
         sourceType: "manual", requestedByUserId: creator, status: "pending", budgetId: adv.id, budgetAmountKopeks: adv.amount, currentSpentKopeks: 0, projectedSpentKopeks: 12_000_000, overrunKopeks: 4_000_000,
         reason: "Новогодний банкетный сезон: рассылка и таргетированная реклама. Запрошено 120 000 ₽ при лимите 80 000 ₽." } });
+    }
+    if (index === 1) {
+      const mnt = budgetRows.find((b) => b.category === "maintenance")!;
+      await tx.budgetApprovalRequest.create({ data: { companyId, clubId, category: "maintenance", month: "2026-12", requestedAmountKopeks: 15_000_000, currentLimitAmountKopeks: mnt.amount, overByAmountKopeks: 7_000_000, overByPercent: 87.5,
+        sourceType: "manual", requestedByUserId: creator, status: "pending", budgetId: mnt.id, budgetAmountKopeks: mnt.amount, currentSpentKopeks: 0, projectedSpentKopeks: 15_000_000, overrunKopeks: 7_000_000,
+        reason: "Замена вытяжки над кухонной линией. Запрошено 150 000 ₽ при лимите 80 000 ₽." } });
     }
     for (const [n, fixture] of branch.invoices.entries()) {
       const status = derivedInvoiceStatus(fixture.paid, fixture.amount, "approved_by_regional", "approved_by_regional");
