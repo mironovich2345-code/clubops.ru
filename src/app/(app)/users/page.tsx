@@ -33,7 +33,7 @@ export default async function UsersPage() {
 
   const scope = await getCurrentCompanyAndClub(user);
   if (!scope.company) {
-    return <NoCompanyState title="Пользователи" description="Сотрудники, роли и доступ к филиалам" />;
+    return <NoCompanyState title="Пользователи" description="Сотрудники, роли и доступ к ресторанам" />;
   }
   const companyId = scope.company.id;
   const companyName = scope.company.name;
@@ -160,7 +160,7 @@ export default async function UsersPage() {
 
   return (
     <div>
-      <PageHeader title="Пользователи" description="Сотрудники, роли и доступ к филиалам" />
+      <PageHeader title="Пользователи" description="Сотрудники, роли и доступ к ресторанам" />
 
       {roleOptions.length > 0 && !isDemo() ? (
         <InviteForm roles={roleOptions} clubs={clubs} companyName={scope.company.name} clubScopedRoles={clubScopedRoles} />
@@ -185,7 +185,7 @@ export default async function UsersPage() {
               rows={[
                 { label: "Email", value: member.user.email },
                 { label: "Роль", value: ROLE_LABELS[member.role] ?? member.role },
-                { label: "Доступ", value: member.scope === "club" ? `Клуб: ${member.clubName}` : "Вся компания" },
+                { label: "Доступ", value: member.scope === "club" ? `Ресторан: ${member.clubName}` : "Вся компания" },
                 { label: "Компания", value: companyName },
               ]}
               footer={<MemberActions member={member} />}
@@ -221,7 +221,7 @@ export default async function UsersPage() {
                   </Td>
                   <Td>{ROLE_LABELS[member.role] ?? member.role}</Td>
                   <Td>
-                    {member.scope === "club" ? `Клуб: ${member.clubName}` : "Вся компания"}
+                    {member.scope === "club" ? `Ресторан: ${member.clubName}` : "Вся компания"}
                   </Td>
                   <Td>
                     {member.user.isActive ? (
@@ -268,7 +268,7 @@ export default async function UsersPage() {
                     <tr key={inv.id} className="hover:bg-slate-50">
                       <Td>{inv.email}</Td>
                       <Td>{inv.roleLabel}</Td>
-                      <Td>{inv.clubName ? `Клуб: ${inv.clubName}` : "Вся компания"}</Td>
+                      <Td>{inv.clubName ? `Ресторан: ${inv.clubName}` : "Вся компания"}</Td>
                       <Td>{inv.invitedBy}</Td>
                       <Td>{inv.lastSentAt ? inv.lastSentAt.toLocaleDateString("ru-RU") : "—"}</Td>
                       <Td>{inv.expiresAt.toLocaleDateString("ru-RU")}</Td>

@@ -3,8 +3,8 @@
 export type DemoEnv = Record<string, string | undefined>;
 export const DEMO_ROLES = ["owner", "general_director", "regional_director", "manager", "accountant"] as const;
 export type DemoRole = (typeof DEMO_ROLES)[number];
-export const DEMO_MONTH = "2026-11";
-export const DEMO_AS_OF = "2026-11-15";
+export const DEMO_MONTH = "2026-12";
+export const DEMO_AS_OF = "2026-12-08";
 export const DEMO_TTL_MS = 2 * 60 * 60 * 1000;
 
 export function demoRequested(env: DemoEnv = process.env): boolean {

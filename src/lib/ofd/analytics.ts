@@ -76,9 +76,9 @@ export function aggByLegalEntity(rows: OfdSalesDay[], from: string, to: string):
 // --- Revenue categories (fixed CLUB-OPS order) -----------------------------
 export const OFD_ANALYTICS_CATEGORY_ORDER = ["membership", "personal_training", "group_training", "extra_services", "other"] as const;
 export const OFD_ANALYTICS_CATEGORY_NAMES: Record<string, string> = {
-  membership: "Основные услуги",
-  personal_training: "Дополнительные услуги",
-  group_training: "Групповые услуги",
+  membership: "Кухня",
+  personal_training: "Бар",
+  group_training: "Доставка",
   extra_services: "Доп. услуги",
   other: "Иное",
 };
@@ -252,7 +252,7 @@ export function buildOfdDashboardOverview(input: OfdDashboardOverviewInput): Ofd
     signals.push({ code: "sync_failed", message: "ОФД-синхронизация завершилась с ошибкой. Проверьте подключение." });
   }
   if (todayAgg.receipts === 0 && monthAgg.receipts > 0 && input.nowHour >= AFTERNOON_HOUR) {
-    signals.push({ code: "no_sales_today", message: "Сегодня пока нет продаж по ОФД. Если клубы работают — проверьте синхронизацию." });
+    signals.push({ code: "no_sales_today", message: "Сегодня пока нет продаж по ОФД. Если рестораны работают — проверьте синхронизацию." });
   }
   if (otherShare > OTHER_SIGNAL_SHARE) {
     signals.push({ code: "other_high", message: `Большая доля выручки в «Иное» (${Math.round(otherShare * 100)}%) — проверьте номенклатуру.` });
@@ -266,7 +266,7 @@ export function buildOfdDashboardOverview(input: OfdDashboardOverviewInput): Ofd
     const yByClub = aggByClub(summaries, yesterday, yesterday);
     for (const c of byClub) {
       if (c.agg.receipts > 0 && (yByClub.get(c.clubId)?.receipts ?? 0) === 0) {
-        signals.push({ code: "club_no_sales_yesterday", message: `По клубу «${c.name}» вчера не было продаж по ОФД.` });
+        signals.push({ code: "club_no_sales_yesterday", message: `По ресторану «${c.name}» вчера не было продаж по ОФД.` });
       }
     }
   }

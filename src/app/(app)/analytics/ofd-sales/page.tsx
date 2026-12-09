@@ -84,7 +84,7 @@ export default async function OfdSalesAnalyticsPage({ searchParams }: { searchPa
 
   return (
     <div className="mx-auto max-w-5xl">
-      <CompactPageHeader title="ОФД-продажи" subtitle="Детализация и сверка чеков ОФД: наличные, безнал, ОФД-возвраты (фискальные коррекции по кассе — не клиентские возвраты), юрлица и статьи доходов." />
+      <CompactPageHeader title="ОФД-продажи" subtitle="Детализация и сверка чеков ОФД: наличные, безнал, ОФД-возвраты (фискальные коррекции по кассе — не гостевые возвраты), юрлица и статьи доходов." />
 
       {/* Today / yesterday / selected-month — compact summary cards */}
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
@@ -102,8 +102,8 @@ export default async function OfdSalesAnalyticsPage({ searchParams }: { searchPa
         <div className="mt-4"><EmptyState>Нет продаж ОФД за {monthLabel(month)}.</EmptyState></div>
       ) : (
         <>
-          <SectionHeader>По филиалам</SectionHeader>
-          <MoneyBreakdown firstHeader="Филиал" rows={byClub.map(([id, a]) => ({ label: clubName.get(id) ?? "—", agg: a }))} />
+          <SectionHeader>По ресторанам</SectionHeader>
+          <MoneyBreakdown firstHeader="Ресторан" rows={byClub.map(([id, a]) => ({ label: clubName.get(id) ?? "—", agg: a }))} />
 
           <SectionHeader>По юрлицам</SectionHeader>
           <MoneyBreakdown firstHeader="Юрлицо" rows={byLegal.map(([key, a]) => ({ label: key === "none" ? "Без юрлица" : legalName.get(key) ?? "—", agg: a }))} />

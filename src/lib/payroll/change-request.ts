@@ -84,14 +84,14 @@ const WHITELIST: Record<string, FieldSpec[]> = {
   sales_percentage: [F.pct("rateBp", "Процент с продаж")],
   hourly: [F.base("hourlyRateKopeks", "Ставка за час")],
   plan_adjusted_salary: [
-    F.base("subscriptionsBaseKopeks", "Оклад (основные услуги)"),
-    F.base("ptBaseKopeks", "Оклад (дополнительные услуги)"),
+    F.base("subscriptionsBaseKopeks", "Оклад (кухня)"),
+    F.base("ptBaseKopeks", "Оклад (бар)"),
     F.pct("maxAdjustmentBp", "Максимальная корректировка"),
   ],
   revenue_percentage: [
     F.base("fixedKopeks", "Фикс. часть"),
-    F.pct("subsPercentBp", "Процент (основные услуги)"),
-    F.pct("ptPercentBp", "Процент (дополнительные услуги)"),
+    F.pct("subsPercentBp", "Процент (кухня)"),
+    F.pct("ptPercentBp", "Процент (бар)"),
   ],
   profit_percentage: [F.pct("percentBp", "Процент от прибыли")],
   gym_trainer: [
@@ -102,22 +102,22 @@ const WHITELIST: Record<string, FieldSpec[]> = {
   ],
   // role-categories engine v2
   role_club_manager: [
-    F.base("abBaseKopeks", "Оклад (основные услуги)"),
-    F.base("ptBaseKopeks", "Оклад (дополнительные услуги)"),
+    F.base("abBaseKopeks", "Оклад (кухня)"),
+    F.base("ptBaseKopeks", "Оклад (бар)"),
     F.pct("limitBp", "Лимит корректировки (±)"),
   ],
   role_administrator: [F.base("shiftRateKopeks", "Ставка за смену")],
   role_sales_manager: [
     F.base("salaryFor15Kopeks", "Оклад за 15 смен"),
     F.countThreshold("shiftNorm", "Норматив смен"),
-    F.tier("tiers", "Уровни процента по плану клуба"),
+    F.tier("tiers", "Уровни процента по плану ресторана"),
   ],
   role_night_manager: [
     F.base("shiftRateKopeks", "Ставка за ночную смену"),
     F.tier("tiers", "Уровни процента"),
   ],
   role_gym_trainer: [
-    F.pct("newRateBp", "Процент (новые клиенты)"),
+    F.pct("newRateBp", "Процент (новые гости)"),
     F.pct("renewalRateBp", "Процент (продления)"),
   ],
   role_gym_head_trainer: [
@@ -132,7 +132,7 @@ const WHITELIST: Record<string, FieldSpec[]> = {
     F.base("hourRateKopeks", "Ставка за час"),
     F.pct("personalRateBp", "Личный процент"),
     F.base("fixedBonusKopeks", "Фикс. доплата старшего"),
-    F.pct("clubShareBp", "Процент с выручки клуба"),
+    F.pct("clubShareBp", "Процент с выручки ресторана"),
   ],
 };
 

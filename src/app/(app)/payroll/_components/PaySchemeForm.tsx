@@ -27,15 +27,15 @@ const SCHEME_FIELDS: Record<string, Field[]> = {
   sales_percentage: [{ name: "ratePercent", label: "% с продаж", placeholder: "5", step: "0.1" }],
   hourly: [{ name: "hourlyRateRubles", label: "Ставка за час работы, ₽", placeholder: "700" }],
   plan_adjusted_salary: [
-    { name: "subscriptionsBaseRubles", label: "Окладная часть — основные услуги, ₽", placeholder: "60000" },
-    { name: "ptBaseRubles", label: "Окладная часть — дополнительные услуги, ₽", placeholder: "30000" },
+    { name: "subscriptionsBaseRubles", label: "Окладная часть — кухня, ₽", placeholder: "60000" },
+    { name: "ptBaseRubles", label: "Окладная часть — бар, ₽", placeholder: "30000" },
     { name: "maxAdjustmentPercent", label: "Предел корректировки, %", placeholder: "40", step: "1" },
     { name: "manualReviewDeviationPercent", label: "Порог ручного решения, %", placeholder: "20", step: "1" },
   ],
   revenue_percentage: [
     { name: "fixedRubles", label: "Фиксированная часть, ₽", placeholder: "0" },
-    { name: "subsPercent", label: "% с основных услуг", placeholder: "0", step: "0.1" },
-    { name: "ptPercent", label: "% с дополнительных услуг", placeholder: "0", step: "0.1" },
+    { name: "subsPercent", label: "% с кухни", placeholder: "0", step: "0.1" },
+    { name: "ptPercent", label: "% с бара", placeholder: "0", step: "0.1" },
   ],
   profit_percentage: [{ name: "profitPercent", label: "% от прибыли", placeholder: "0", step: "0.1" }],
 };
@@ -69,7 +69,7 @@ export function PaySchemeForm({
       <input type="hidden" name="employeeId" value={employeeId} />
       <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <label className="block">
-          <span className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Филиал</span>
+          <span className="mb-1 block text-xs font-medium text-slate-600 dark:text-slate-400">Ресторан</span>
           <select name="clubId" defaultValue={defaultClubId} required className="input w-full">
             {clubs.map((c) => <option key={c.id} value={c.id}>{c.name}</option>)}
           </select>

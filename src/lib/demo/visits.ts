@@ -99,5 +99,5 @@ export async function openDemoVisit(roleValue: string, clubIndex: number, reset 
   else store.delete("scope_club");
   // Expiry is clamped inside createSession, so a demo token never outlives TTL.
   await createSession(users[role], visit.expiresAt);
-  return role === "accountant" ? "/workspace" : "/dashboard?month=2026-11";
+  return role === "accountant" ? "/workspace" : "/dashboard?month=2026-12";
 }

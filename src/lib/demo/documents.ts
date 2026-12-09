@@ -30,7 +30,7 @@ export async function prepareDemoDocuments(kind: string, id: string) {
       if (!await tx.expenseDocument.count({ where: { expenseId: id, removedAt: null } })) await tx.expenseDocument.create({ data: { ...doc, expenseId: id, storageKey: `expense-docs/dede${createHash("sha256").update(id).digest("hex").slice(4)}.pdf` } });
     } else {
       const locked = await tx.refund.updateMany({ where: { id, ...scope, createdByUserId: ctx.user.id, status: { in: ["draft", "needs_correction"] } }, data: {
-        clientName: "Демо Клиент (вымышленный)", bankRecipientName: "Демо Получатель (вымышленный)", bankName: "Несуществующий банк (демо)", bankBik: "000000000", bankAccount: "00000000000000000000", bankCorrAccount: "00000000000000000000",
+        clientName: "Демо Гость (вымышленный)", bankRecipientName: "Демо Получатель (вымышленный)", bankName: "Несуществующий банк (демо)", bankBik: "000000000", bankAccount: "00000000000000000000", bankCorrAccount: "00000000000000000000",
       } });
       if (!locked.count) return { ok: false, error: "Статус изменился" };
       const refund = await tx.refund.findUniqueOrThrow({ where: { id } });

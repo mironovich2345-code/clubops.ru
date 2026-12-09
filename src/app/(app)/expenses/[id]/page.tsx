@@ -184,7 +184,7 @@ export default async function ExpenseDetailPage({
           <div className="font-semibold text-slate-900">{expense.generatedTitle}</div>
           <div className="mt-2 grid grid-cols-1 gap-1 text-slate-600 sm:grid-cols-2">
             <div>Сумма: <span className="font-medium text-slate-900">{formatKopeks(expense.amountKopeks)}</span></div>
-            <div>Оплата: Наличные (ИП филиала)</div>
+            <div>Оплата: Наличные (ИП ресторана)</div>
             <div>Дата: {isoDay(expense.expenseDate)}</div>
             <div>Статья: {EXPENSE_CATEGORY_OPTIONS.find((c) => c.key === expense.category)?.label ?? expense.category}</div>
           </div>

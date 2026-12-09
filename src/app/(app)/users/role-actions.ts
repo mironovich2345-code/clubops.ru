@@ -13,7 +13,7 @@ type RoleState = { ok: boolean; error?: string };
 
 const NOT_GD = "У вас нет права изменять роль этого сотрудника.";
 const ALREADY_CHANGED = "Роль сотрудника уже изменена.";
-const CLUB_GONE = "Клуб больше недоступен.";
+const CLUB_GONE = "Ресторан больше недоступен.";
 
 /** Resolve the acting general_director + their company. Returns null on failure. */
 async function requireGeneralDirector(): Promise<{ actorId: string; companyId: string } | null> {
@@ -55,7 +55,7 @@ export async function promoteToRegional(_prev: RoleState | undefined, formData: 
   if (!targetUserId || targetUserId === gd.actorId) return { ok: false, error: NOT_GD };
 
   const selected = normalizeSelectedClubIds(formData.getAll("clubIds").map((v) => String(v)));
-  if (selected.length === 0) return { ok: false, error: "Выберите хотя бы один клуб." };
+  if (selected.length === 0) return { ok: false, error: "Выберите хотя бы один ресторан." };
 
   const target = await loadTarget(targetUserId, gd.companyId);
   if (!target) return { ok: false, error: "Сотрудник не входит в вашу организацию." };
@@ -113,7 +113,7 @@ export async function demoteToManager(_prev: RoleState | undefined, formData: Fo
 
   // Exactly one club — reject a multi-value payload injection.
   const selected = normalizeSelectedClubIds(formData.getAll("clubIds").map((v) => String(v)));
-  if (selected.length !== 1) return { ok: false, error: "Выберите клуб для управляющего." };
+  if (selected.length !== 1) return { ok: false, error: "Выберите ресторан для управляющего." };
   const clubId = selected[0];
 
   const target = await loadTarget(targetUserId, gd.companyId);

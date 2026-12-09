@@ -325,11 +325,11 @@ export async function createAndSubmitInvoice(
 
   const clubId = String(formData.get("clubId") ?? "").trim();
   if (!clubId || !ctx.allowedClubIds.includes(clubId) || !(await canAccessClub(ctx.user.id, clubId))) {
-    return { ok: false, error: "Нет доступа к выбранному клубу" };
+    return { ok: false, error: "Нет доступа к выбранному ресторану" };
   }
   const companyId = await clubInCompany(clubId);
   if (!companyId || companyId !== ctx.selectedCompanyId) {
-    return { ok: false, error: "Клуб не найден" };
+    return { ok: false, error: "Ресторан не найден" };
   }
 
   const parsed = parseInvoiceFields(formData);
@@ -506,11 +506,11 @@ export async function saveHistoricalInvoice(
 
   const clubId = String(formData.get("clubId") ?? "").trim();
   if (!clubId || !ctx.allowedClubIds.includes(clubId) || !(await canAccessClub(ctx.user.id, clubId))) {
-    return { ok: false, error: "Нет доступа к выбранному клубу" };
+    return { ok: false, error: "Нет доступа к выбранному ресторану" };
   }
   const companyId = await clubInCompany(clubId);
   if (!companyId || companyId !== ctx.selectedCompanyId) {
-    return { ok: false, error: "Клуб не найден" };
+    return { ok: false, error: "Ресторан не найден" };
   }
 
   const amountRaw = String(formData.get("amount") ?? "").trim().replace(",", ".");

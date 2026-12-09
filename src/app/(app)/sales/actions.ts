@@ -48,7 +48,7 @@ export async function createSale(
 
   const fieldErrors: CreateSaleState["fieldErrors"] = {};
 
-  if (!clubId) fieldErrors.clubId = "Выберите клуб";
+  if (!clubId) fieldErrors.clubId = "Выберите ресторан";
   if (!source) fieldErrors.source = "Выберите источник";
 
   const amount = Number(amountRaw);
@@ -67,14 +67,14 @@ export async function createSale(
   }
 
   if (!(await canAccessClub(user.id, clubId))) {
-    return { ok: false, error: "Нет доступа к выбранному клубу" };
+    return { ok: false, error: "Нет доступа к выбранному ресторану" };
   }
 
   const club = await prisma.club.findUnique({
     where: { id: clubId },
     select: { companyId: true },
   });
-  if (!club) return { ok: false, error: "Клуб не найден" };
+  if (!club) return { ok: false, error: "Ресторан не найден" };
 
   const sale = await prisma.sale.create({
     data: {

@@ -90,7 +90,7 @@ export function displayReconStatus(r: Pick<DailyCashReconciliation, "status" | "
 }
 
 // --- capabilities (server-side) ---------------------------------------------
-/** Управляющий/регионал вводят фактические деньги (свой клуб / регион). */
+/** Управляющий/регионал вводят фактические деньги (свой ресторан / регион). */
 export function canSubmitReconciliation(roles: readonly Role[]): boolean {
   return roles.some((r) => r === "manager" || r === "regional_director");
 }

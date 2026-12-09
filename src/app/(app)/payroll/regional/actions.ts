@@ -105,8 +105,8 @@ export async function recordRegionalCityPayment(_prev: RegionalState | undefined
 
   const clubId = String(formData.get("clubId") ?? "").trim();
   const club = await prisma.club.findUnique({ where: { id: clubId }, select: { companyId: true, city: true } });
-  if (!club || club.companyId !== row.companyId || club.city !== row.city) return fail("Клуб не относится к городу расчёта");
-  if (!ctx.allowedClubIds.includes(clubId) || !(await canAccessClub(ctx.user.id, clubId))) return fail("Клуб недоступен");
+  if (!club || club.companyId !== row.companyId || club.city !== row.city) return fail("Ресторан не относится к городу расчёта");
+  if (!ctx.allowedClubIds.includes(clubId) || !(await canAccessClub(ctx.user.id, clubId))) return fail("Ресторан недоступен");
 
   const method = String(formData.get("method") ?? "").trim();
   if (method !== "cash" && method !== "bank") return fail("Выберите способ выплаты");
@@ -130,7 +130,7 @@ export async function recordRegionalCityPayment(_prev: RegionalState | undefined
   const { ooo, ip } = await getActiveClubLegalEntities(clubId);
   let legalEntityId: string; let walletId: string | null = null;
   if (method === "cash") {
-    if (!ip) return fail("У филиала нет активного ИП для наличной выплаты.");
+    if (!ip) return fail("У ресторана нет активного ИП для наличной выплаты.");
     const chosen = String(formData.get("legalEntityId") ?? "").trim();
     if (chosen && chosen !== ip.id) return fail("Наличная выплата возможна только из ИП.");
     legalEntityId = ip.id;
@@ -138,8 +138,8 @@ export async function recordRegionalCityPayment(_prev: RegionalState | undefined
   } else {
     const chosen = String(formData.get("legalEntityId") ?? "").trim();
     const allowed = [ooo?.id, ip?.id].filter((x): x is string => Boolean(x));
-    if (allowed.length === 0) return fail("У филиала нет активного юрлица для безналичной выплаты.");
-    if (chosen && !allowed.includes(chosen)) return fail("Выбранное юрлицо не относится к клубу.");
+    if (allowed.length === 0) return fail("У ресторана нет активного юрлица для безналичной выплаты.");
+    if (chosen && !allowed.includes(chosen)) return fail("Выбранное юрлицо не относится к ресторану.");
     legalEntityId = chosen || (ooo?.id ?? ip!.id);
   }
 

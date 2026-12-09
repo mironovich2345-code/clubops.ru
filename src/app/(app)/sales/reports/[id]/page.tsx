@@ -119,7 +119,7 @@ export default async function SalesReportDetailPage({ params }: { params: Promis
         <span className={`inline-flex rounded-full px-2.5 py-0.5 text-xs font-medium ring-1 ring-inset ${SALES_REPORT_STATUS_TONE[report.status] ?? "bg-slate-100 text-slate-600 ring-slate-200"}`}>
           {SALES_REPORT_STATUS_LABELS[report.status] ?? report.status}
         </span>
-        <span className="text-slate-500">Филиал: <span className="font-medium text-slate-900">{report.club.name}</span></span>
+        <span className="text-slate-500">Ресторан: <span className="font-medium text-slate-900">{report.club.name}</span></span>
         <span className="text-slate-500">Менеджер: <span className="font-medium text-slate-900">{report.managerName ?? report.createdBy.name}</span></span>
         <span className="text-slate-500">Общая выручка: <span className="font-semibold text-slate-900">{formatKopeks(byKey[REVENUE_LINE_KEY] ?? 0)}</span></span>
         {report.status === "rejected" && report.rejectionReason ? (
@@ -234,7 +234,7 @@ export default async function SalesReportDetailPage({ params }: { params: Promis
               </div>
               {section.key === "ip" ? (
                 <div className="border-b border-slate-100 bg-violet-50/40 px-4 py-1.5 text-[11px] text-violet-700">
-                  Выручка ИП автоматически учитывается как дополнительные услуги
+                  Выручка ИП автоматически учитывается как бар
                 </div>
               ) : null}
               <table className="min-w-full divide-y divide-slate-100">

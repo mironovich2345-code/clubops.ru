@@ -50,7 +50,7 @@ function TaskCard({ card, title, base, hasDue }: { card: RegionalTaskCard; title
             {hasDue
               ? (card.nearestDueIso ? `Ближайший срок: ${dfmt.format(new Date(`${card.nearestDueIso}T00:00:00`))}` : "Без срока")
               : "Срок проверки не задан"}
-            {card.clubCount > 0 ? ` · клубов: ${card.clubCount}` : ""}
+            {card.clubCount > 0 ? ` · ресторанов: ${card.clubCount}` : ""}
             {card.noDue > 0 && hasDue ? ` · без срока: ${card.noDue}` : ""}
           </div>
 
@@ -65,7 +65,7 @@ function TaskCard({ card, title, base, hasDue }: { card: RegionalTaskCard; title
                   </span>
                 </li>
               ))}
-              {moreClubs > 0 ? <li className="text-xs text-slate-400 dark:text-slate-500">Ещё {moreClubs} филиал(ов)</li> : null}
+              {moreClubs > 0 ? <li className="text-xs text-slate-400 dark:text-slate-500">Ещё {moreClubs} ресторан(ов)</li> : null}
             </ul>
           ) : null}
         </>

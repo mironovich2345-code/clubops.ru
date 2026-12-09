@@ -90,11 +90,11 @@ export async function applyPlanImport(_prev: PlanImportState | undefined, formDa
 
   const allowed = new Set(ctx.allowedClubIds);
   for (const r of payload) {
-    if (!r || typeof r.clubId !== "string" || !allowed.has(r.clubId)) return { ok: false, error: "Клуб вне вашего доступа." };
+    if (!r || typeof r.clubId !== "string" || !allowed.has(r.clubId)) return { ok: false, error: "Ресторан вне вашего доступа." };
     if (!Number.isInteger(r.subsKopeks) || !Number.isInteger(r.ptKopeks) || r.subsKopeks < 0 || r.ptKopeks < 0) return { ok: false, error: "Некорректные суммы." };
   }
   const validClubIds = new Set((await prisma.club.findMany({ where: { companyId, id: { in: payload.map((r) => r.clubId) } }, select: { id: true } })).map((c) => c.id));
-  for (const r of payload) if (!validClubIds.has(r.clubId)) return { ok: false, error: "Клуб не найден в компании." };
+  for (const r of payload) if (!validClubIds.has(r.clubId)) return { ok: false, error: "Ресторан не найден в компании." };
 
   let created = 0;
   let updated = 0;

@@ -60,9 +60,9 @@ export async function createRefundDraft(_prev: State | undefined, formData: Form
   // v2 refunds are created (and later submitted) by a manager only.
   if (!ctx || !ctx.effectiveRoles.includes("manager")) return { ok: false, error: "Создать возврат может только управляющий." };
   const clubId = String(formData.get("clubId") ?? "").trim();
-  if (!clubId || !ctx.allowedClubIds.includes(clubId) || !(await canAccessClub(ctx.user.id, clubId))) return { ok: false, error: "Нет доступа к выбранному клубу." };
+  if (!clubId || !ctx.allowedClubIds.includes(clubId) || !(await canAccessClub(ctx.user.id, clubId))) return { ok: false, error: "Нет доступа к выбранному ресторану." };
   const companyId = await clubCompanyId(clubId);
-  if (!companyId || companyId !== ctx.selectedCompanyId) return { ok: false, error: "Клуб не найден." };
+  if (!companyId || companyId !== ctx.selectedCompanyId) return { ok: false, error: "Ресторан не найден." };
   const returnType = String(formData.get("returnType") ?? "").trim();
   if (!returnType) return { ok: false, error: "Выберите тип возврата." };
   if (!isRefundReturnType(returnType)) return { ok: false, error: "Недопустимый тип возврата." };
@@ -429,7 +429,7 @@ export async function savePersonalTrainingInputs(_prev: State | undefined, formD
   let ptTrainerEmployeeId: string | null = null, ptTrainerNameSnapshot: string | null = null;
   if (trainerId) {
     const t = await getClubTrainer(refund.clubId, trainerId);
-    if (!t) return { ok: false, error: "Выбранный исполнитель недоступен для этого клуба." };
+    if (!t) return { ok: false, error: "Выбранный исполнитель недоступен для этого ресторана." };
     ptTrainerEmployeeId = t.id; ptTrainerNameSnapshot = t.fullName;
   }
 
@@ -466,7 +466,7 @@ export async function calculatePersonalTrainingRefund(_prev: State | undefined, 
   const trainerId = String(formData.get("trainerEmployeeId") ?? "").trim();
   if (!trainerId) return { ok: false, error: "Выберите исполнителя." };
   const trainer = await getClubTrainer(refund.clubId, trainerId);
-  if (!trainer) return { ok: false, error: "Выбранный исполнитель недоступен для этого клуба." };
+  if (!trainer) return { ok: false, error: "Выбранный исполнитель недоступен для этого ресторана." };
 
   const application = parseDateOnly(String(formData.get("applicationDate") ?? ""));
   if (!application) return { ok: false, error: "Укажите дату написания заявления." };
@@ -592,7 +592,7 @@ async function guardRegionalReview(refundId: string): Promise<{ ok: true; ctx: C
   if (!refund) return { ok: false, error: "Возврат не найден или нет доступа." };
   if (refund.entryVersion !== 2) return { ok: false, error: "Возврат недоступен." };
   if (!(await userHasClubRole(ctx.user.id, refund.clubId, ["regional_director"]))) {
-    return { ok: false, error: "Согласовать возврат может только региональный директор этого клуба." };
+    return { ok: false, error: "Согласовать возврат может только региональный директор этого ресторана." };
   }
   return { ok: true, ctx, refund };
 }
@@ -694,7 +694,7 @@ export async function payRefundV2(_prev: State | undefined, formData: FormData):
     where: { clubId: refund.clubId, legalEntityId, isActive: true, legalEntity: { isActive: true, companyId: refund.companyId } },
     select: { id: true },
   });
-  if (!linked) return { ok: false, error: "Выберите активное юрлицо, привязанное к этому клубу." };
+  if (!linked) return { ok: false, error: "Выберите активное юрлицо, привязанное к этому ресторану." };
 
   // Payment date (defaults to today) — same closed-month guard as everywhere else.
   const paidAt = parsePaidAt(String(formData.get("paidAt") ?? ""));

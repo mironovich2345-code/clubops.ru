@@ -105,7 +105,7 @@ function RefundTable({ rows, empty }: { rows: RefundWithClub[]; empty: string })
       <div className="hidden overflow-x-auto lg:block">
         <table className="min-w-full divide-y divide-slate-200">
           <thead className="bg-slate-50">
-            <tr><Th>Клиент</Th><Th className="text-right">Сумма</Th><Th>Статус</Th><Th>Филиал</Th><Th>Создан</Th><Th>Действия</Th></tr>
+            <tr><Th>Гость</Th><Th className="text-right">Сумма</Th><Th>Статус</Th><Th>Ресторан</Th><Th>Создан</Th><Th>Действия</Th></tr>
           </thead>
           <tbody className="divide-y divide-slate-100 bg-white">
             {rows.length === 0 ? (
@@ -116,7 +116,7 @@ function RefundTable({ rows, empty }: { rows: RefundWithClub[]; empty: string })
                   {/* v1 refunds set clientName; v2 (slot-based) capture the recipient
                       name as bankRecipientName — show it as the client. Only a NAME
                       is shown here — never phone or bank account/BIK. */}
-                  <Td><div className="font-medium text-slate-900">{r.clientName || r.bankRecipientName || "— без клиента —"}</div></Td>
+                  <Td><div className="font-medium text-slate-900">{r.clientName || r.bankRecipientName || "— без гостя —"}</div></Td>
                   <Td className="whitespace-nowrap text-right font-medium text-slate-900">{formatKopeks(r.amountKopeks)}</Td>
                   <Td className="whitespace-nowrap">{statusLabel(r)}</Td>
                   <Td className="whitespace-nowrap text-slate-600">{r.club.name}</Td>
@@ -137,11 +137,11 @@ function RefundTable({ rows, empty }: { rows: RefundWithClub[]; empty: string })
             <MobileListCard
               key={r.id}
               href={`/refunds/${r.id}`}
-              title={r.clientName || r.bankRecipientName || "— без клиента —"}
+              title={r.clientName || r.bankRecipientName || "— без гостя —"}
               amount={formatKopeks(r.amountKopeks)}
               status={<StatusBadge tone={refundTone(r.status)}>{statusLabel(r)}</StatusBadge>}
               meta={[
-                { label: "Филиал", value: r.club.name },
+                { label: "Ресторан", value: r.club.name },
                 { label: "Создан", value: dateFormatter.format(r.createdAt) },
               ]}
             />

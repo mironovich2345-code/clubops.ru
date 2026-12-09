@@ -228,8 +228,8 @@ export type MovementResult = { ok: true; movementId: string } | { ok: false; err
 export const REGIONAL_NEG_THRESHOLD_1 = -5_000_000; // −50 000,00 ₽ → chief_accountant
 export const REGIONAL_NEG_THRESHOLD_2 = -10_000_000; // −100 000,00 ₽ → chief_accountant + owner
 const THRESHOLDS: Array<{ th: number; roles: string[]; message: string }> = [
-  { th: REGIONAL_NEG_THRESHOLD_1, roles: ["chief_accountant"], message: "Баланс регионального директора по клубу стал отрицательным и превысил 50 000 ₽. Проверьте передачу личных денежных средств." },
-  { th: REGIONAL_NEG_THRESHOLD_2, roles: ["chief_accountant", "owner"], message: "Баланс регионального директора по клубу стал отрицательным и превысил 100 000 ₽. Требуется проверка собственником и главным бухгалтером." },
+  { th: REGIONAL_NEG_THRESHOLD_1, roles: ["chief_accountant"], message: "Баланс регионального директора по ресторану стал отрицательным и превысил 50 000 ₽. Проверьте передачу личных денежных средств." },
+  { th: REGIONAL_NEG_THRESHOLD_2, roles: ["chief_accountant", "owner"], message: "Баланс регионального директора по ресторану стал отрицательным и превысил 100 000 ₽. Требуется проверка собственником и главным бухгалтером." },
 ];
 
 /**
@@ -253,11 +253,11 @@ export async function createInternalTransfer(opts: {
   // Both wallets must belong to the SAME Club + ИП (regional money never mixes).
   if (!from || !to || !from.isActive || !to.isActive) return { ok: false, error: "Кошелёк не найден." };
   if (from.clubId !== opts.clubId || to.clubId !== opts.clubId || from.legalEntityId !== opts.legalEntityId || to.legalEntityId !== opts.legalEntityId) {
-    return { ok: false, error: "Кошельки принадлежат разным филиалам или ИП." };
+    return { ok: false, error: "Кошельки принадлежат разным ресторанам или ИП." };
   }
   // Only club_cash must stay non-negative; regional_cash may go negative.
   if (from.type === WALLET_CLUB && (await walletBalanceKopeks(opts.fromWalletId)) < opts.amountKopeks) {
-    return { ok: false, error: "Недостаточно денег в кассе филиала." };
+    return { ok: false, error: "Недостаточно денег в кассе ресторана." };
   }
 
   const m = await prisma.cashMovement.create({
@@ -281,7 +281,7 @@ export type ConfirmTransferResult =
  * club_cash source only) sufficient funds, then flip the single row
  * PENDING→CONFIRMED via a conditional update — so a repeat or two parallel
  * confirms yield exactly ONE effect (idempotent, concurrency-safe). Closed-month
- * (by financial date) is blocked. After a confirmed Директор→Клуб (regional
+ * (by financial date) is blocked. After a confirmed Директор→Ресторан (regional
  * source) it evaluates negative-balance thresholds. Authorization of WHO may
  * confirm is enforced by the caller (action layer).
  */
@@ -312,13 +312,13 @@ export async function confirmInternalTransfer(movementId: string, actorUserId: s
   });
 
   if (outcome === "not_found") return { ok: false, error: "Перевод не найден." };
-  if (outcome === "insufficient") return { ok: false, error: "Недостаточно денег в кассе филиала." };
+  if (outcome === "insufficient") return { ok: false, error: "Недостаточно денег в кассе ресторана." };
   if (outcome === "already") return { ok: true, already: true }; // concurrent confirm → single effect
   if (outcome === "not_pending") return { ok: false, error: "Перевод недоступен для подтверждения." };
 
   await recordAudit({ action: "cash.transfer_confirmed", entityType: "CashMovement", entityId: movementId, companyId: m.companyId, clubId: m.clubId, userId: actorUserId, metadata: { direction: m.fromWallet?.type === WALLET_REGIONAL ? "to_club" : "to_regional", cashMovementId: movementId, amountKopeks: amount, confirmedByUserId: actorUserId, confirmedAt: new Date().toISOString() } });
 
-  // Thresholds only apply to Директор→Клуб (the regional wallet is the source).
+  // Thresholds only apply to Директор→Ресторан (the regional wallet is the source).
   if (m.fromWallet?.type === WALLET_REGIONAL) {
     await evaluateRegionalNegativeThresholds({
       companyId: m.companyId, clubId: m.clubId, walletId: fromWalletId,

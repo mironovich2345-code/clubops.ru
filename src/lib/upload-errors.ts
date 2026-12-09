@@ -16,7 +16,7 @@ export type UploadErrorCode =
   | "UNKNOWN_ERROR";
 
 export const UPLOAD_ERROR_MESSAGES: Record<UploadErrorCode, string> = {
-  CLUB_REQUIRED: "Выберите клуб",
+  CLUB_REQUIRED: "Выберите ресторан",
   RATE_LIMITED: "Слишком много попыток. Повторите позже.",
   FILE_INVALID: "Файл не поддерживается",
   FILE_TOO_LARGE: "Файл слишком большой",
@@ -25,7 +25,7 @@ export const UPLOAD_ERROR_MESSAGES: Record<UploadErrorCode, string> = {
   AI_PROVIDER_NOT_CONFIGURED: "ИИ не настроен",
   AI_PROVIDER_FAILED: "ИИ не смог обработать документ",
   AI_INVALID_RESPONSE: "ИИ вернул некорректный ответ",
-  ACCESS_DENIED: "Нет доступа к выбранному клубу",
+  ACCESS_DENIED: "Нет доступа к выбранному ресторану",
   UNKNOWN_ERROR: "Неизвестная ошибка обработки",
 };
 

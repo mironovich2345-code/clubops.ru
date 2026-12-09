@@ -283,11 +283,11 @@ async function saveExpenseImpl(
 
   const clubId = String(formData.get("clubId") ?? "").trim();
   if (!clubId || !ctx.allowedClubIds.includes(clubId) || !(await canAccessClub(ctx.user.id, clubId))) {
-    return { ok: false, error: "Нет доступа к выбранному клубу" };
+    return { ok: false, error: "Нет доступа к выбранному ресторану" };
   }
   const companyId = await clubCompanyId(clubId);
   if (!companyId || companyId !== ctx.selectedCompanyId) {
-    return { ok: false, error: "Клуб не найден" };
+    return { ok: false, error: "Ресторан не найден" };
   }
 
   const parsed = parseExpenseFields(formData);
@@ -302,7 +302,7 @@ async function saveExpenseImpl(
   if (parsed.data.paymentMethod === "cash") {
     const ip = await getClubEntityByType(clubId, "ip");
     if (!ip) {
-      return { ok: false, error: "Для наличного расхода необходимо привязать ИП к клубу" };
+      return { ok: false, error: "Для наличного расхода необходимо привязать ИП к ресторану" };
     }
     legalEntityId = ip.id;
   } else {

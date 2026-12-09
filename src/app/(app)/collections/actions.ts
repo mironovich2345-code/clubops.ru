@@ -34,7 +34,7 @@ async function ctxForWrite(clubId: string | null): Promise<
 > {
   const ctx = await getCurrentAccessContext();
   if (!ctx || !ctx.selectedCompanyId) return { ok: false, error: "Нет доступа." };
-  if (clubId && !ctx.allowedClubIds.includes(clubId)) return { ok: false, error: "Клуб недоступен." };
+  if (clubId && !ctx.allowedClubIds.includes(clubId)) return { ok: false, error: "Ресторан недоступен." };
   return { ok: true, companyId: ctx.selectedCompanyId, userId: ctx.user.id, roles: ctx.effectiveRoles, clubIds: ctx.allowedClubIds };
 }
 
@@ -78,7 +78,7 @@ export async function setCashOpeningBalance(_p: CashState | undefined, formData:
   const g = await ctxForWrite(clubId);
   if (!g.ok) return { ok: false, error: g.error };
   if (!canSetOpeningBalance(g.roles)) return { ok: false, error: "Недостаточно прав для контрольного остатка." };
-  if (!clubId) return { ok: false, error: "Выберите клуб." };
+  if (!clubId) return { ok: false, error: "Выберите ресторан." };
   const entity = String(formData.get("entity") ?? "").trim();
   if (entity !== "ooo" && entity !== "ip") return { ok: false, error: "Выберите юрлицо (ООО или ИП)." };
   const amountRaw = String(formData.get("amount") ?? "").replace(",", ".").replace(/\s/g, "");
@@ -94,7 +94,7 @@ export async function setCashOpeningBalance(_p: CashState | undefined, formData:
   if (!comment) return { ok: false, error: "Комментарий обязателен." };
   const { ooo, ip } = await getActiveClubLegalEntities(clubId);
   const target = entity === "ooo" ? ooo : ip;
-  if (!target) return { ok: false, error: `У клуба нет активного ${entity === "ooo" ? "ООО" : "ИП"}.` };
+  if (!target) return { ok: false, error: `У ресторана нет активного ${entity === "ooo" ? "ООО" : "ИП"}.` };
 
   // Same-date guard (§11): at most ONE active point per (club, entity, date). A backdated
   // EARLIER date is allowed (it only fills the historical interval before the next point);
@@ -178,13 +178,13 @@ export async function createCashCollection(_p: CashState | undefined, formData: 
   const g = await ctxForWrite(clubId);
   if (!g.ok) return { ok: false, error: g.error };
   if (!canCreateOperational(g.roles)) return { ok: false, error: "Создавать инкассацию может управляющий или региональный директор." };
-  if (!clubId) return { ok: false, error: "Выберите клуб." };
+  if (!clubId) return { ok: false, error: "Выберите ресторан." };
   const amountKopeks = parseAmountKopeks(String(formData.get("amount") ?? ""));
   if (!amountKopeks) return { ok: false, error: "Укажите сумму." };
   const operationDate = parseDate(String(formData.get("operationDate") ?? ""));
   if (!operationDate) return { ok: false, error: "Укажите дату инкассации." };
   const { ooo } = await getActiveClubLegalEntities(clubId);
-  if (!ooo) return { ok: false, error: "У клуба нет активного ООО для инкассации." };
+  if (!ooo) return { ok: false, error: "У ресторана нет активного ООО для инкассации." };
   const docs = await collectDocuments(formData);
   if (!docs.ok) return { ok: false, error: docs.error };
 
@@ -207,14 +207,14 @@ export async function createCashWithdrawal(_p: CashState | undefined, formData: 
   const g = await ctxForWrite(clubId);
   if (!g.ok) return { ok: false, error: g.error };
   if (!canCreateOperational(g.roles)) return { ok: false, error: "Создавать изъятие может управляющий или региональный директор." };
-  if (!clubId) return { ok: false, error: "Выберите клуб." };
+  if (!clubId) return { ok: false, error: "Выберите ресторан." };
   const amountKopeks = parseAmountKopeks(String(formData.get("amount") ?? ""));
   if (!amountKopeks) return { ok: false, error: "Укажите сумму." };
   const operationDate = parseDate(String(formData.get("operationDate") ?? ""));
   if (!operationDate) return { ok: false, error: "Укажите дату изъятия." };
   const { ooo, ip } = await getActiveClubLegalEntities(clubId);
-  if (!ooo) return { ok: false, error: "У клуба нет активного ООО." };
-  if (!ip) return { ok: false, error: "У клуба нет активного ИП." };
+  if (!ooo) return { ok: false, error: "У ресторана нет активного ООО." };
+  if (!ip) return { ok: false, error: "У ресторана нет активного ИП." };
   const docs = await collectDocuments(formData);
   if (!docs.ok) return { ok: false, error: docs.error };
 
@@ -338,7 +338,7 @@ export async function createCashOtherIncome(_p: CashState | undefined, formData:
   const g = await ctxForWrite(clubId);
   if (!g.ok) return { ok: false, error: g.error };
   if (!canCreateOperational(g.roles)) return { ok: false, error: "Создавать приход «Иное» может управляющий или региональный директор." };
-  if (!clubId) return { ok: false, error: "Выберите клуб." };
+  if (!clubId) return { ok: false, error: "Выберите ресторан." };
   const amountKopeks = parseAmountKopeks(String(formData.get("amount") ?? ""));
   if (!amountKopeks) return { ok: false, error: "Укажите сумму." };
   const operationDate = parseDate(String(formData.get("operationDate") ?? ""));
@@ -347,7 +347,7 @@ export async function createCashOtherIncome(_p: CashState | undefined, formData:
   const comment = String(formData.get("comment") ?? "").trim();
   if (!comment) return { ok: false, error: "Комментарий обязателен." };
   const { ip } = await getActiveClubLegalEntities(clubId);
-  if (!ip) return { ok: false, error: "У клуба нет активного ИП." };
+  if (!ip) return { ok: false, error: "У ресторана нет активного ИП." };
   // Приход «Иное» НЕ принимает подтверждающие документы: поле убрано из формы и любые
   // attachments из запроса игнорируются (сервер файла не ожидает). Исторические документы
   // прошлых операций остаются в БД и доступны read-only — здесь ничего не удаляется.
@@ -397,7 +397,7 @@ export async function createRegionalTransfer(_p: CashState | undefined, formData
   const g = await ctxForWrite(clubId);
   if (!g.ok) return { ok: false, error: g.error };
   if (!canCreateOperational(g.roles)) return { ok: false, error: "Передать деньги регионалу может управляющий или региональный директор." };
-  if (!clubId) return { ok: false, error: "Выберите клуб." };
+  if (!clubId) return { ok: false, error: "Выберите ресторан." };
   const amountKopeks = parseAmountKopeks(String(formData.get("amount") ?? ""));
   if (!amountKopeks) return { ok: false, error: "Укажите сумму." };
   const operationDate = parseDate(String(formData.get("operationDate") ?? ""));
@@ -408,12 +408,12 @@ export async function createRegionalTransfer(_p: CashState | undefined, formData
   const idempotencyKey = String(formData.get("idempotencyKey") ?? "").trim() || randomUUID();
 
   const { ip } = await getActiveClubLegalEntities(clubId);
-  if (!ip) return { ok: false, error: "У клуба нет активного ИП." };
+  if (!ip) return { ok: false, error: "У ресторана нет активного ИП." };
   // Recipient must be an eligible ACTIVE regional director of this club/company — never an
   // arbitrary or archived user. The display name is snapshotted so history survives edits.
   const eligible = await getEligibleRegionalDirectorsForClub(g.companyId, clubId);
   const recipient = eligible.find((r) => r.id === recipientId);
-  if (!recipient) return { ok: false, error: "Получатель не является активным региональным директором этого клуба." };
+  if (!recipient) return { ok: false, error: "Получатель не является активным региональным директором этого ресторана." };
 
   try {
     const created = await prisma.cashRegionalTransfer.create({
@@ -423,7 +423,7 @@ export async function createRegionalTransfer(_p: CashState | undefined, formData
     revalidatePath("/collections");
     revalidatePath("/expenses");
     revalidatePath("/dashboard");
-    return { ok: true, notice: "Передача создана. Ожидает подтверждения управляющего клуба." };
+    return { ok: true, notice: "Передача создана. Ожидает подтверждения управляющего ресторана." };
   } catch (e) {
     // Duplicate submit (same idempotencyKey) is a no-op success, not an error.
     if (e && typeof e === "object" && "code" in e && (e as { code?: string }).code === "P2002") {
@@ -443,7 +443,7 @@ export async function confirmRegionalTransfer(_p: CashState | undefined, formDat
   const row = await prisma.cashRegionalTransfer.findFirst({ where: { id, companyId: g.companyId, clubId: { in: g.clubIds } }, select: { id: true, clubId: true, amountKopeks: true, status: true } });
   if (!row) return { ok: false, error: "Передача не найдена." };
   if (!(await isExplicitClubManager(g.userId, row.clubId))) {
-    return { ok: false, error: "Подтвердить передачу может только управляющий этого клуба." };
+    return { ok: false, error: "Подтвердить передачу может только управляющий этого ресторана." };
   }
   const n = await prisma.cashRegionalTransfer.updateMany({ where: { id, status: "pending_confirmation" }, data: { status: "confirmed", confirmedById: g.userId, confirmedAt: new Date() } });
   if (n.count === 0) return { ok: false, error: "Передача уже обработана." };
@@ -466,7 +466,7 @@ export async function cancelRegionalTransfer(_p: CashState | undefined, formData
   if (!row) return { ok: false, error: "Передача не найдена." };
   const isAuthor = row.createdById === g.userId;
   if (!isAuthor && !(await isExplicitClubManager(g.userId, row.clubId))) {
-    return { ok: false, error: "Отменить может автор или управляющий клуба." };
+    return { ok: false, error: "Отменить может автор или управляющий ресторана." };
   }
   const n = await prisma.cashRegionalTransfer.updateMany({ where: { id, status: "pending_confirmation" }, data: { status: "cancelled", cancelledById: g.userId, cancelledAt: new Date(), cancellationReason: reason } });
   if (n.count === 0) return { ok: false, error: "Подтверждённую передачу нельзя отменить — верните деньги через «Приход Иное»." };

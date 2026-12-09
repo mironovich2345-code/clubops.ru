@@ -21,7 +21,7 @@ async function scopeObligation(obligationId: string) {
   const obligation = await prisma.employeeFinancialObligation.findUnique({ where: { id: obligationId } });
   if (!obligation || obligation.companyId !== companyId) return { ok: false as const, error: "Обязательство не найдено" };
   if (!obligation.clubId || !clubIds.includes(obligation.clubId) || !(await canAccessClub(ctx.user.id, obligation.clubId))) {
-    return { ok: false as const, error: "Нет доступа к клубу обязательства" };
+    return { ok: false as const, error: "Нет доступа к ресторану обязательства" };
   }
   return { ok: true as const, ctx, companyId, obligation, clubId: obligation.clubId };
 }

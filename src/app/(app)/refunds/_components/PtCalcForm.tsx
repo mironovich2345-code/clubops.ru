@@ -51,8 +51,8 @@ export function PtCalcForm({ refundId, expectedUpdatedAt, info, trainers, defaul
   return (
     <div className="mx-auto w-full max-w-3xl">
       <div className="mt-4 grid grid-cols-1 gap-2 rounded-lg border border-slate-200 bg-white p-4 text-sm text-slate-600 shadow-sm sm:grid-cols-2">
-        <div><span className="text-slate-500">Клиент: </span>{info.clientName}</div>
-        <div><span className="text-slate-500">Филиал: </span>{info.clubName}</div>
+        <div><span className="text-slate-500">Гость: </span>{info.clientName}</div>
+        <div><span className="text-slate-500">Ресторан: </span>{info.clubName}</div>
         <div className="sm:col-span-2"><span className="text-emerald-700">✓ Документы готовы</span><span className="ml-3 text-emerald-700">✓ Реквизиты заполнены</span></div>
       </div>
 
@@ -128,7 +128,7 @@ export function PtCalcForm({ refundId, expectedUpdatedAt, info, trainers, defaul
             {result.unavailableReason ? <p className="mt-2 text-sm text-rose-700">{result.unavailableReason}</p> : null}
             {result.refusalDraftText ? (
               <div className="mt-3">
-                <div className="text-xs font-medium text-slate-600">Проект ответа клиенту</div>
+                <div className="text-xs font-medium text-slate-600">Проект ответа гостю</div>
                 <p className="mt-1 whitespace-pre-wrap rounded-md bg-slate-50 p-3 text-sm text-slate-700">{result.refusalDraftText}</p>
               </div>
             ) : null}

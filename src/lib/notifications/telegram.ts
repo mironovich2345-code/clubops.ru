@@ -52,7 +52,7 @@ export type BuiltMessage = { text: string; openUrl: string | null };
  */
 export function buildTelegramMessage(type: string, resourceId: string, payload: NotificationPayload): BuiltMessage {
   const title = TITLES[type] ?? "Уведомление CLUB-OPS";
-  const lines = [title, "", `Клуб: ${payload.clubName}`, `Сумма: ${rub(payload.amountKopeks)}`];
+  const lines = [title, "", `Ресторан: ${payload.clubName}`, `Сумма: ${rub(payload.amountKopeks)}`];
   if (type.endsWith(".submitted_review") || type.endsWith(".resubmitted_review")) {
     lines.push("Отправил: управляющий");
   }

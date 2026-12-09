@@ -88,12 +88,12 @@ export async function applyBudgetImport(_prev: BudgetImportState | undefined, fo
   // Accept only SYSTEM categories or THIS company's own — never another company's.
   const categoryKeys = new Set((await importableCategories(companyId)).map((c) => c.key));
   for (const r of payload) {
-    if (!r || typeof r.clubId !== "string" || !allowed.has(r.clubId)) return { ok: false, error: "Клуб вне вашего доступа." };
+    if (!r || typeof r.clubId !== "string" || !allowed.has(r.clubId)) return { ok: false, error: "Ресторан вне вашего доступа." };
     if (typeof r.category !== "string" || !categoryKeys.has(r.category)) return { ok: false, error: "Неверная статья бюджета." };
     if (!Number.isInteger(r.kopeks) || r.kopeks < 0) return { ok: false, error: "Некорректная сумма." };
   }
   const validClubIds = new Set((await prisma.club.findMany({ where: { companyId, id: { in: payload.map((r) => r.clubId) } }, select: { id: true } })).map((c) => c.id));
-  for (const r of payload) if (!validClubIds.has(r.clubId)) return { ok: false, error: "Клуб не найден в компании." };
+  for (const r of payload) if (!validClubIds.has(r.clubId)) return { ok: false, error: "Ресторан не найден в компании." };
 
   let created = 0;
   let updated = 0;

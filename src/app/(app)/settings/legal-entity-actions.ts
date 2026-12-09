@@ -20,7 +20,7 @@ type State = { ok: boolean; error?: string };
 
 // Safe Russian message for a concurrent-modification rollback (Part 5).
 const CONCURRENT_MODIFICATION_MSG =
-  "Не удалось изменить юрлицо клуба из-за одновременного изменения. Обновите страницу и повторите попытку.";
+  "Не удалось изменить юрлицо ресторана из-за одновременного изменения. Обновите страницу и повторите попытку.";
 
 function str(formData: FormData, key: string): string | null {
   const v = String(formData.get(key) ?? "").trim();
@@ -52,7 +52,7 @@ async function requireOwner(companyId: string) {
   }
   if (!ctx.allowedCompanyIds.includes(companyId)) return { error: "Нет доступа к компании" as const };
   if (!(await userHasCompanyRole(ctx.user.id, companyId, OWNER_ROLES))) {
-    return { error: "Назначать юрлица клубу может только владелец организации" as const };
+    return { error: "Назначать юрлица ресторану может только владелец организации" as const };
   }
   return { ctx };
 }
@@ -151,7 +151,7 @@ export async function setLegalEntityActive(formData: FormData): Promise<void> {
       for (const { clubId } of links) {
         const conflict = await findClubActiveEntityOfType(clubId, type, legalEntityId);
         if (conflict) {
-          throw new Error(`У клуба уже есть активное ${legalEntityTypeLabel(existing.type)}: «${conflict.name}». Допустимо одно активное ООО и одно активное ИП на клуб.`);
+          throw new Error(`У ресторана уже есть активное ${legalEntityTypeLabel(existing.type)}: «${conflict.name}». Допустимо одно активное ООО и одно активное ИП на ресторан.`);
         }
       }
     }
@@ -178,7 +178,7 @@ export async function attachLegalEntityToClub(formData: FormData): Promise<void>
   if (entity.companyId !== club.companyId) throw new Error("Юрлицо из другой компании");
   const guard = await requireOwner(entity.companyId);
   if ("error" in guard) throw new Error(guard.error);
-  if (!club.isActive) throw new Error("Клуб в архиве — назначение юрлица недоступно");
+  if (!club.isActive) throw new Error("Ресторан в архиве — назначение юрлица недоступно");
   if (!entity.isActive) throw new Error("Юрлицо неактивно и не может быть назначено");
   const type = normalizeEntityType(entity.type);
   if (!type) throw new Error("Некорректный тип юрлица");
@@ -211,7 +211,7 @@ export async function attachLegalEntityToClub(formData: FormData): Promise<void>
         entityType: "ClubLegalEntity", entityId: clubId, companyId: entity.companyId, clubId, userId: guard.ctx.user.id,
         metadata: { legalEntityId, legalEntityType: type, reason: "active_type_conflict" },
       });
-      throw new Error(`У клуба уже есть активное ${legalEntityTypeLabel(entity.type)}: «${m.slice("TYPE_CONFLICT:".length)}». Допустимо одно активное ООО и одно активное ИП на клуб.`);
+      throw new Error(`У ресторана уже есть активное ${legalEntityTypeLabel(entity.type)}: «${m.slice("TYPE_CONFLICT:".length)}». Допустимо одно активное ООО и одно активное ИП на ресторан.`);
     }
     if (m === ASSIGNMENT_CONFLICT) {
       await recordAudit({
@@ -288,10 +288,10 @@ export async function replaceClubLegalEntity(_prev: State | undefined, formData:
   if (!type) return { ok: false, error: "Некорректный тип юрлица" };
 
   const club = await prisma.club.findUnique({ where: { id: clubId }, select: { companyId: true, isActive: true } });
-  if (!club) return { ok: false, error: "Клуб не найден" };
+  if (!club) return { ok: false, error: "Ресторан не найден" };
   const guard = await requireOwner(club.companyId);
   if ("error" in guard) return { ok: false, error: guard.error };
-  if (!club.isActive) return { ok: false, error: "Клуб в архиве — изменение юрлица недоступно" };
+  if (!club.isActive) return { ok: false, error: "Ресторан в архиве — изменение юрлица недоступно" };
 
   const fieldLabel = type === "ooo" ? "ООО" : "ИП";
 

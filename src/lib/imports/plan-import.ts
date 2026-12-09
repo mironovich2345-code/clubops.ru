@@ -28,15 +28,15 @@ export type RawPlanRow = { rowNum: number; clubIdCell: unknown; clubNameCell: un
 // Template + parse column spec. clubId is an explicit column so clubs with the same
 // name never collide.
 const PLAN_COLUMNS: ColumnSpec[] = [
-  { key: "clubId", headers: ["clubId", "ID клуба"], required: true },
-  { key: "clubName", headers: ["Филиал", "Клуб", "clubName"] },
+  { key: "clubId", headers: ["clubId", "ID ресторана"], required: true },
+  { key: "clubName", headers: ["Ресторан", "Ресторан", "clubName"] },
   { key: "city", headers: ["Город", "cityName"] },
   { key: "month", headers: ["Месяц", "planMonth", "month"] },
-  { key: "subs", headers: ["План основных услуг", "План АБ", "membershipPlan", "Абонементы"], required: true },
-  { key: "pt", headers: ["План дополнительных услуг", "План ПТ", "personalTrainingPlan", "Персональные тренировки"], required: true },
+  { key: "subs", headers: ["План кухни", "План АБ", "membershipPlan", "Абонементы"], required: true },
+  { key: "pt", headers: ["План бара", "План ПТ", "personalTrainingPlan", "Персональные тренировки"], required: true },
 ];
 
-export const PLAN_TEMPLATE_HEADER = ["clubId", "Филиал", "Город", "Месяц", "План основных услуг", "План дополнительных услуг"];
+export const PLAN_TEMPLATE_HEADER = ["clubId", "Ресторан", "Город", "Месяц", "План кухни", "План бара"];
 
 /** Build the XLSX plan template for a month + the scope's clubs. Returns a Buffer. */
 export function buildPlanTemplateBuffer(month: string, clubs: PlanScopeClub[]): Buffer {
@@ -101,14 +101,14 @@ export function buildPlanPreview(input: { rawRows: RawPlanRow[]; scopeClubs: Pla
     const nameShown = club?.name ?? String(raw.clubNameCell ?? idCell ?? "—");
     const mkErr = (error: string): PlanPreviewRow => ({ rowNum: raw.rowNum, clubId: club?.id ?? null, clubName: nameShown, currentSubsKopeks: 0, newSubsKopeks: 0, currentPtKopeks: 0, newPtKopeks: 0, currentTotalKopeks: 0, newTotalKopeks: 0, status: "error", error });
 
-    if (!club) { anyError = true; rows.push(mkErr("Клуб не найден в доступных клубах")); continue; }
-    if (seen.has(club.id)) { anyError = true; rows.push(mkErr("Дублирующая строка по этому клубу")); continue; }
+    if (!club) { anyError = true; rows.push(mkErr("Ресторан не найден в доступных ресторанах")); continue; }
+    if (seen.has(club.id)) { anyError = true; rows.push(mkErr("Дублирующая строка по этому ресторану")); continue; }
     const monthCell = String(raw.monthCell ?? "").trim();
     if (monthCell && monthCell !== input.month) { anyError = true; rows.push(mkErr(`Месяц в строке (${monthCell}) не совпадает с выбранным (${input.month})`)); continue; }
     const s = amount(raw.subsCell);
     const p = amount(raw.ptCell);
-    if ("error" in s) { anyError = true; rows.push(mkErr("План основных услуг: неверная сумма")); continue; }
-    if ("error" in p) { anyError = true; rows.push(mkErr("План дополнительных услуг: неверная сумма")); continue; }
+    if ("error" in s) { anyError = true; rows.push(mkErr("План кухни: неверная сумма")); continue; }
+    if ("error" in p) { anyError = true; rows.push(mkErr("План бара: неверная сумма")); continue; }
     seen.add(club.id);
     const cur = curById.get(club.id);
     const currentSubs = cur?.subsKopeks ?? 0;

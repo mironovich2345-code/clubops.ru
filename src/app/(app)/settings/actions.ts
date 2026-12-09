@@ -133,7 +133,7 @@ export async function createClub(
   // Optional active legal-entity assignments (Не назначено = empty).
   const oooId = String(formData.get("oooId") ?? "").trim();
   const ipId = String(formData.get("ipId") ?? "").trim();
-  if (!name) return { ok: false, error: "Укажите название клуба" };
+  if (!name) return { ok: false, error: "Укажите название ресторана" };
   if (!city) return { ok: false, error: "Укажите город" };
 
   // Owner-only structural administration (Part 3). Owner being operationally
@@ -186,9 +186,9 @@ export async function createClub(
     });
   } catch (e) {
     if (e instanceof Error && e.message === DUPLICATE_CLUB) {
-      return { ok: false, error: "Клуб с таким названием уже есть в этом городе и сети" };
+      return { ok: false, error: "Ресторан с таким названием уже есть в этом городе и сети" };
     }
-    return { ok: false, error: "Не удалось создать клуб. Повторите попытку." };
+    return { ok: false, error: "Не удалось создать ресторан. Повторите попытку." };
   }
 
   await recordAudit({
@@ -225,10 +225,10 @@ export async function updateClub(
   const clubId = String(formData.get("clubId") ?? "").trim();
   const name = normalizeText(String(formData.get("name") ?? ""));
   const city = normalizeText(String(formData.get("city") ?? ""));
-  if (!name) return { ok: false, error: "Укажите название клуба" };
+  if (!name) return { ok: false, error: "Укажите название ресторана" };
 
   const club = await prisma.club.findUnique({ where: { id: clubId }, select: { companyId: true } });
-  if (!club) return { ok: false, error: "Клуб не найден" };
+  if (!club) return { ok: false, error: "Ресторан не найден" };
 
   const guard = await requireOwnerOf(club.companyId);
   if ("error" in guard) return { ok: false, error: guard.error };
@@ -260,12 +260,12 @@ export async function archiveClub(
     where: { id: clubId },
     select: { companyId: true, isActive: true, name: true },
   });
-  if (!club) return { ok: false, error: "Клуб не найден" };
+  if (!club) return { ok: false, error: "Ресторан не найден" };
 
   const guard = await requireOwnerOf(club.companyId);
   if ("error" in guard) return { ok: false, error: guard.error };
 
-  if (!club.isActive) return { ok: false, error: "Клуб уже в архиве" };
+  if (!club.isActive) return { ok: false, error: "Ресторан уже в архиве" };
 
   // Guard against archiving the last active club without an explicit confirm.
   const activeCount = await prisma.club.count({
@@ -275,7 +275,7 @@ export async function archiveClub(
     return {
       ok: false,
       needsConfirm: true,
-      error: "Это последний активный клуб организации. Подтвердите архивацию.",
+      error: "Это последний активный ресторан организации. Подтвердите архивацию.",
     };
   }
 
@@ -309,12 +309,12 @@ export async function restoreClub(
     where: { id: clubId },
     select: { companyId: true, isActive: true, name: true },
   });
-  if (!club) return { ok: false, error: "Клуб не найден" };
+  if (!club) return { ok: false, error: "Ресторан не найден" };
 
   const guard = await requireOwnerOf(club.companyId);
   if ("error" in guard) return { ok: false, error: guard.error };
 
-  if (club.isActive) return { ok: false, error: "Клуб уже активен" };
+  if (club.isActive) return { ok: false, error: "Ресторан уже активен" };
 
   await prisma.club.update({
     where: { id: clubId },
@@ -343,7 +343,7 @@ export async function restoreClub(
   revalidatePath("/", "layout");
   if (staleLinks.length > 0) {
     const list = staleLinks.map((l) => `${l.legalEntity.type === "ip" || l.legalEntity.type === "ИП" ? "ИП" : "ООО"} «${l.legalEntity.name}»`).join(", ");
-    return { ok: true, warning: `Клуб восстановлен. Требуется переназначить неактивное юрлицо: ${list}.` };
+    return { ok: true, warning: `Ресторан восстановлен. Требуется переназначить неактивное юрлицо: ${list}.` };
   }
   return { ok: true };
 }

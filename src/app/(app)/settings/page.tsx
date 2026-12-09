@@ -75,7 +75,7 @@ export default async function SettingsPage() {
   return (
     <fieldset disabled={demo} className="min-w-0">
       {demo && <p className="mb-4 rounded-lg bg-amber-50 p-3 text-sm">Демо: настройки доступны для просмотра. Почта, ОФД, Telegram, ИИ и управление учётными данными отключены.</p>}
-      <PageHeader title="Настройки" description="Организации и филиалы" />
+      <PageHeader title="Настройки" description="Организации и рестораны" />
 
       {leAccess.length > 0 && !demo ? (
         <div className="mb-8">
@@ -153,18 +153,18 @@ function AvailableClubsSection({ clubs }: { clubs: AccessibleClubRow[] }) {
   return (
     <div className="overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
       <div className="border-b border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700">
-        Доступные филиалы
+        Доступные рестораны
       </div>
       {clubs.length === 0 ? (
         <div className="px-4 py-8 text-center text-sm text-slate-500">
-          У вас пока нет доступных филиалов.
+          У вас пока нет доступных ресторанов.
         </div>
       ) : (
         <table className="min-w-full divide-y divide-slate-200">
           <thead>
             <tr>
               <Th>Компания</Th>
-              <Th>Филиал</Th>
+              <Th>Ресторан</Th>
               <Th>Город</Th>
               <Th>Роль</Th>
               <Th>Статус</Th>

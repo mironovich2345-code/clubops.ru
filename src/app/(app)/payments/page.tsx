@@ -648,7 +648,7 @@ function CitySummaryCard({ rows }: { rows: { city: string; toPayKopeks: number; 
 
 function ClubSummaryCard({ rows }: { rows: { clubId: string; clubName: string; toPayKopeks: number }[] }) {
   return (
-    <PanelCard title="По филиалам">
+    <PanelCard title="По ресторанам">
       {rows.length === 0 ? (
         <Empty text="Нет данных" />
       ) : (

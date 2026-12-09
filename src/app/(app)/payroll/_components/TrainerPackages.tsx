@@ -42,7 +42,7 @@ function AddPackageForm({ calculationId }: { calculationId: string }) {
   return (
     <form action={action} className="mt-3 grid grid-cols-1 gap-2 rounded-lg border border-slate-200 p-3 sm:grid-cols-4 dark:border-slate-800">
       <input type="hidden" name="calculationId" value={calculationId} />
-      <Field name="clientRef" label="Клиент (ID/ФИО)" />
+      <Field name="clientRef" label="Гость (ID/ФИО)" />
       <Field name="contractNumber" label="№ договора" />
       <Field name="saleDate" label="Дата продажи" type="date" />
       <Field name="contractAmount" label="Сумма договора, ₽" type="number" />
@@ -122,7 +122,7 @@ export function TrainerPackages({
           {packages.map((p) => (
             <li key={p.id} className="flex flex-wrap items-center justify-between gap-2 text-xs">
               <span className="text-slate-600 dark:text-slate-300">
-                {p.clientRef ?? "клиент"}{p.contractNumber ? ` · №${p.contractNumber}` : ""} · {formatKopeks(p.contractAmountKopeks)} · {p.providedSessions}/{p.sessionCount} занятий
+                {p.clientRef ?? "гость"}{p.contractNumber ? ` · №${p.contractNumber}` : ""} · {formatKopeks(p.contractAmountKopeks)} · {p.providedSessions}/{p.sessionCount} занятий
                 {p.trainerRateBp != null ? ` · ${(p.trainerRateBp / 100).toFixed(0)}%` : ""}
                 {p.refundKopeks > 0 ? ` · возврат ${formatKopeks(p.refundKopeks)}` : ""}
                 {p.seniorTrainerConfirmed ? <span className="ml-1 text-emerald-600">✓ подтверждено</span> : <span className="ml-1 text-amber-600">не подтверждено</span>}

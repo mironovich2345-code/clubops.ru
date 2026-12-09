@@ -70,7 +70,7 @@ export const ROLE_LABELS: Record<string, string> = {
   owner: "Собственник",
   general_director: "Ген.директор",
   regional_director: "Региональный директор",
-  manager: "Управляющий",
+  manager: "Управляющий рестораном",
   chief_accountant: "Главный бухгалтер",
   accountant: "Бухгалтер",
   marketer: "Маркетолог",

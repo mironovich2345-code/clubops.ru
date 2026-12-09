@@ -24,7 +24,7 @@ export function validateAssignmentDraft(raw: {
 }): ValidateAssignmentResult {
   const clubId = (raw.clubId ?? "").trim();
   const position = (raw.position ?? "").trim();
-  if (!clubId) return { ok: false, error: "Выберите клуб." };
+  if (!clubId) return { ok: false, error: "Выберите ресторан." };
   if (!isKnown(PAYROLL_POSITIONS, position)) return { ok: false, error: "Выберите должность." };
   let share: number | null = null;
   if (raw.earningShareBasisPoints != null) {

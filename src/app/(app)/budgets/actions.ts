@@ -48,7 +48,7 @@ export async function createOrUpdateBudget(
   const amount = parseAmount(formData);
 
   if (!clubId || !ctx.allowedClubIds.includes(clubId) || !(await canAccessClub(ctx.user.id, clubId))) {
-    return { ok: false, error: "Нет доступа к выбранному клубу" };
+    return { ok: false, error: "Нет доступа к выбранному ресторану" };
   }
   // Budget limits are strategic — only owner / general director may set them
   // (regional directors may view but not edit).
@@ -60,7 +60,7 @@ export async function createOrUpdateBudget(
   if (amount === null) return { ok: false, error: "Сумма должна быть неотрицательной" };
 
   const companyId = await clubCompanyId(clubId);
-  if (!companyId || companyId !== ctx.selectedCompanyId) return { ok: false, error: "Клуб не найден" };
+  if (!companyId || companyId !== ctx.selectedCompanyId) return { ok: false, error: "Ресторан не найден" };
 
   const existing = await prisma.budget.findUnique({
     where: { clubId_category_month: { clubId, category, month } },

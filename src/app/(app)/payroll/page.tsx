@@ -46,7 +46,7 @@ export default async function PayrollPage({ searchParams }: { searchParams: Prom
         <div className="mx-auto max-w-[1100px]">
           <PageHeader title="Зарплата (ФОТ)" description="Начисления и выплаты" />
           <PayrollNav mode="manager" />
-          <div className={`px-4 py-10 text-center text-sm text-slate-500 ${CARD}`}>Нет доступных филиалов.</div>
+          <div className={`px-4 py-10 text-center text-sm text-slate-500 ${CARD}`}>Нет доступных ресторанов.</div>
         </div>
       );
     }
@@ -102,7 +102,7 @@ export default async function PayrollPage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="mx-auto max-w-[1440px]">
-      <PageHeader title="Зарплата (ФОТ)" description="Обзор: настройка, начисления, авансы и выплаты по филиалам." />
+      <PageHeader title="Зарплата (ФОТ)" description="Обзор: настройка, начисления, авансы и выплаты по ресторанам." />
       <PayrollNav mode="full" />
 
       <form method="get" className="mb-4 grid grid-cols-1 gap-3 min-[380px]:grid-cols-2 lg:flex lg:items-end lg:gap-2">

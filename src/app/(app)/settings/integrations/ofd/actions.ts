@@ -353,12 +353,12 @@ export async function addOfdMapping(_p: State | undefined, formData: FormData): 
   const connectionId = str(formData, "connectionId");
   const fnNumber = str(formData, "fnNumber");
   const clubId = str(formData, "clubId");
-  if (!connectionId || !fnNumber || !clubId) return { ok: false, error: "Укажите ФН и клуб." };
+  if (!connectionId || !fnNumber || !clubId) return { ok: false, error: "Укажите ФН и ресторан." };
 
   const connection = await prisma.ofdConnection.findFirst({ where: { id: connectionId, companyId: g.companyId } });
   if (!connection) return { ok: false, error: "Подключение не найдено." };
   const club = await prisma.club.findFirst({ where: { id: clubId, companyId: g.companyId }, select: { id: true } });
-  if (!club) return { ok: false, error: "Клуб не найден в этой компании." };
+  if (!club) return { ok: false, error: "Ресторан не найден в этой компании." };
 
   // Legal entity is chosen PER KKT (one cabinet holds KKTs of different юрлица). It is
   // NOT inherited from the connection. Falls back to the connection's legalEntity only
@@ -412,7 +412,7 @@ export async function updateOfdMapping(_p: State | undefined, formData: FormData
   const clubId = str(formData, "clubId") ?? mapping.clubId;
   const legalEntityId = str(formData, "legalEntityId"); // required by this form
   const club = await prisma.club.findFirst({ where: { id: clubId, companyId: g.companyId }, select: { id: true } });
-  if (!club) return { ok: false, error: "Клуб не найден в этой компании." };
+  if (!club) return { ok: false, error: "Ресторан не найден в этой компании." };
   if (!legalEntityId) return { ok: false, error: "Выберите юрлицо кассы." };
   const le = await prisma.legalEntity.findFirst({ where: { id: legalEntityId, companyId: g.companyId }, select: { id: true } });
   if (!le) return { ok: false, error: "Юрлицо не найдено в этой компании." };
@@ -456,7 +456,7 @@ export async function editCashRegister(_p: State | undefined, formData: FormData
   if (!connection) return { ok: false, error: "Подключение не найдено в этой компании." };
   if (connection.provider !== mapping.provider) return { ok: false, error: "Подключение другого провайдера — перенос через отдельное действие." };
   const club = await prisma.club.findFirst({ where: { id: clubId, companyId: g.companyId }, select: { id: true } });
-  if (!club) return { ok: false, error: "Клуб не найден в этой компании." };
+  if (!club) return { ok: false, error: "Ресторан не найден в этой компании." };
   if (legalEntityId) {
     const le = await prisma.legalEntity.findFirst({ where: { id: legalEntityId, companyId: g.companyId }, select: { id: true } });
     if (!le) return { ok: false, error: "Юрлицо не найдено в этой компании." };
@@ -634,7 +634,7 @@ export async function runOfdImport(_p: State | undefined, formData: FormData): P
   const currentClubId = ctx?.selectedClubId ?? null;
   const currentClubName = currentClubId ? clubName.get(currentClubId) ?? (await prisma.club.findFirst({ where: { id: currentClubId }, select: { name: true } }))?.name ?? null : null;
   const clubNote = perClub.length > 0
-    ? `Синхронизировано клубов: ${perClub.length}.${currentClubName ? ` Сейчас в верхнем фильтре выбран клуб «${currentClubName}» — в разделе «ОФД продажи» показываются данные только по нему.` : ""}`
+    ? `Синхронизировано ресторанов: ${perClub.length}.${currentClubName ? ` Сейчас в верхнем фильтре выбран ресторан «${currentClubName}» — в разделе «ОФД продажи» показываются данные только по нему.` : ""}`
     : undefined;
 
   revalidatePath("/settings/integrations/ofd");
