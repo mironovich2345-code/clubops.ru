@@ -6,6 +6,7 @@ import { prisma } from "@/lib/prisma";
 import { formatKopeks } from "@/lib/money";
 import { canReviewPayrollChange, payrollNavMode } from "@/lib/payroll/access";
 import { STATUS_LABEL, REQUEST_TYPE_LABEL, FIELD_TYPE_LABEL, OPEN_BLOCKING_STATUSES } from "@/lib/payroll/change-request";
+import { DemoPayrollNotice } from "@/app/(app)/payroll/_components/DemoPayrollNotice";
 import { PayrollNav } from "../_components/PayrollNav";
 
 export const dynamic = "force-dynamic";
@@ -83,6 +84,7 @@ export default async function PayrollChangeRequestsPage({ searchParams }: { sear
   return (
     <div>
       <PageHeader title="Согласования зарплаты" description="Заявки регионала на изменение закрытых параметров — решение ГД/собственника" />
+      <DemoPayrollNotice />
       <PayrollNav mode={payrollNavMode(ctx.effectiveRoles)} />
 
       {/* KPI */}

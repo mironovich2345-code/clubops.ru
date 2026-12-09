@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { formatKopeks } from "@/lib/money";
 import { canManageCashierMapping, payrollNavMode } from "@/lib/payroll/access";
 import { suggestEmployee, toCandidate } from "@/lib/ofd/cashier-identity";
+import { DemoPayrollNotice } from "@/app/(app)/payroll/_components/DemoPayrollNotice";
 import { PayrollNav } from "../../_components/PayrollNav";
 import { CashierMappingActions, type EmployeeOption } from "../../_components/CashierMappingActions";
 
@@ -50,6 +51,7 @@ export default async function CashierIdentityPage({ params }: { params: Promise<
     <div className="mx-auto max-w-[840px]">
       <div className="mb-4"><Link href="/payroll/ofd-cashiers" className="text-sm text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200">← Кассиры ОФД</Link></div>
       <PageHeader title={identity.rawName} description={`${clubName} · ${identity.provider}`} />
+      <DemoPayrollNotice />
       <PayrollNav mode="full" />
 
       <div className={`mb-4 grid grid-cols-2 gap-4 p-5 sm:grid-cols-4 ${CARD}`}>

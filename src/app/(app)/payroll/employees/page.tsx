@@ -10,6 +10,7 @@ import { getAssignmentsForEmployees } from "@/lib/payroll/assignments";
 import { getSchemesForEmployee, resolveEffectiveScheme, describeSchemeShort } from "@/lib/payroll/schemes";
 import { getPeriodsForScope, periodLabel } from "@/lib/payroll/periods";
 import { PAYROLL_POSITION_LABELS } from "@/lib/payroll/enums";
+import { DemoPayrollNotice } from "@/app/(app)/payroll/_components/DemoPayrollNotice";
 import { PayrollNav } from "../_components/PayrollNav";
 
 export const dynamic = "force-dynamic";
@@ -70,6 +71,7 @@ export default async function PayrollEmployeesPage() {
   return (
     <div className="mx-auto max-w-[1440px]">
       <PageHeader title="Зарплата (ФОТ)" description="Сотрудники и схемы оплаты" />
+      <DemoPayrollNotice />
       <PayrollNav mode="full" />
 
       {rows.length === 0 ? (

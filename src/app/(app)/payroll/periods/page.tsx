@@ -8,6 +8,7 @@ import { getPeriodsForScope, periodLabel, periodStatusLabel } from "@/lib/payrol
 import { canManagePayrollAssignments, payrollNavMode } from "@/lib/payroll/access";
 import { formatKopeks } from "@/lib/money";
 import { CreatePeriodForm } from "../_components/CreatePeriodForm";
+import { DemoPayrollNotice } from "@/app/(app)/payroll/_components/DemoPayrollNotice";
 import { PayrollNav } from "../_components/PayrollNav";
 import { MonthField } from "@/components/mobile/DateField";
 import { buttonClass } from "@/components/mobile/buttons";
@@ -82,6 +83,7 @@ export default async function PayrollPeriodsPage({ searchParams }: { searchParam
   return (
     <div className="mx-auto max-w-[1200px]">
       <PageHeader title="Зарплата (ФОТ)" description="Расчётные периоды по ресторанам и месяцам. Один период на ресторан и месяц." />
+      <DemoPayrollNotice />
       <PayrollNav mode="full" />
 
       {canManagePayrollAssignments(ctx.effectiveRoles) && clubs.length > 0 ? (

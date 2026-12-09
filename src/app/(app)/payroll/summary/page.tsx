@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { PageHeader } from "@/components/PageHeader";
+import { DemoPayrollNotice } from "@/app/(app)/payroll/_components/DemoPayrollNotice";
 import { PayrollNav } from "../_components/PayrollNav";
 import { NoCompanyState } from "@/components/NoCompanyState";
 import { requirePageAccess, getCurrentAccessContext, getUserClubs } from "@/lib/access";
@@ -57,6 +58,7 @@ export default async function PayrollSummaryPage() {
   return (
     <div className="mx-auto max-w-[1100px]">
       <PageHeader title="Зарплата (ФОТ)" description="Сводка ФОТ по ресторанам за всё время (начислено / выплачено / остаток) и открытые взаимные долги." />
+      <DemoPayrollNotice />
       <PayrollNav mode="full" />
 
       <div className={`mb-6 grid grid-cols-2 gap-4 p-5 sm:grid-cols-3 ${CARD}`}>

@@ -12,6 +12,7 @@ import {
 import { canManagePayrollAssignments, payrollNavMode } from "@/lib/payroll/access";
 import { formatKopeks } from "@/lib/money";
 import { ObligationRow } from "../_components/ObligationRow";
+import { DemoPayrollNotice } from "@/app/(app)/payroll/_components/DemoPayrollNotice";
 import { PayrollNav } from "../_components/PayrollNav";
 
 export const dynamic = "force-dynamic";
@@ -48,6 +49,7 @@ export default async function PayrollObligationsPage() {
   return (
     <div className="mx-auto max-w-[1100px]">
       <PageHeader title="Зарплата (ФОТ)" description="Долги и обязательства. Погашение всегда закрывает конкретное обязательство." />
+      <DemoPayrollNotice />
       <PayrollNav mode={payrollNavMode(ctx.effectiveRoles)} />
 
       <div className={`mb-6 grid grid-cols-2 gap-4 p-5 ${CARD}`}>

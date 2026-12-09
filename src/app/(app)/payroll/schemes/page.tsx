@@ -7,6 +7,7 @@ import { prisma } from "@/lib/prisma";
 import { canManagePaySchemes, payrollNavMode } from "@/lib/payroll/access";
 import { PAYROLL_POSITION_LABELS, PAYROLL_SCHEME_LABELS } from "@/lib/payroll/enums";
 import { logicalSchemeKey, isLiveForResolver } from "@/lib/payroll/scheme-version";
+import { DemoPayrollNotice } from "@/app/(app)/payroll/_components/DemoPayrollNotice";
 import { PayrollNav } from "../_components/PayrollNav";
 
 export const dynamic = "force-dynamic";
@@ -77,6 +78,7 @@ export default async function PayrollSchemesPage({ searchParams }: { searchParam
   return (
     <div className="mx-auto max-w-[1200px]">
       <PageHeader title="Схемы и версии" description="Версионируемые схемы оплаты: цепочки версий, статусы, даты действия." />
+      <DemoPayrollNotice />
       <PayrollNav mode="full" />
 
       {clubs.length > 1 ? (

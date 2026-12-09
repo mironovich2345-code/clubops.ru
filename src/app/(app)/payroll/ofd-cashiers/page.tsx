@@ -6,6 +6,7 @@ import { requirePageAccess, getCurrentAccessContext, getUserClubs } from "@/lib/
 import { prisma } from "@/lib/prisma";
 import { formatKopeks } from "@/lib/money";
 import { canManageCashierMapping, payrollNavMode } from "@/lib/payroll/access";
+import { DemoPayrollNotice } from "@/app/(app)/payroll/_components/DemoPayrollNotice";
 import { PayrollNav } from "../_components/PayrollNav";
 import { CashierSyncButton } from "../_components/CashierSyncButton";
 
@@ -78,6 +79,7 @@ export default async function OfdCashiersPage({ searchParams }: { searchParams: 
   return (
     <div className="mx-auto max-w-[1200px]">
       <PageHeader title="Кассиры ОФД" description="Сопоставление кассиров из чеков с сотрудниками для личной выручки." />
+      <DemoPayrollNotice />
       <PayrollNav mode="full" />
 
       <div className="mb-5 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">

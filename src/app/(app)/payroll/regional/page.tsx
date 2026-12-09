@@ -8,6 +8,7 @@ import { formatKopeks } from "@/lib/money";
 import { canManagePaySchemes, canViewRegionalPayroll } from "@/lib/payroll/access";
 import { regionalTotals, paidByClub, REGIONAL_BASE_LABELS } from "@/lib/payroll/regional";
 import { RegionalCreateForm, RegionalPaymentForm } from "../_components/RegionalCityForms";
+import { DemoPayrollNotice } from "@/app/(app)/payroll/_components/DemoPayrollNotice";
 import { PayrollNav } from "../_components/PayrollNav";
 import { approveRegionalCityPayroll, cancelRegionalCityPayment } from "./actions";
 
@@ -50,6 +51,7 @@ export default async function RegionalPayrollPage() {
   return (
     <div className="mx-auto max-w-[1100px]">
       <PageHeader title="Зарплата (ФОТ)" description="Регионал: единое начисление на город и месяц; выплаты частями из ресторанов города. Схему и процент утверждает собственник." />
+      <DemoPayrollNotice />
       <PayrollNav mode="full" />
 
       {canManage && cities.length > 0 ? (
